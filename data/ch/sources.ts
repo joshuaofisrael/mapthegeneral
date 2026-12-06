@@ -67,7 +67,25 @@ export const SOURCES: SourceRef[] = [
     id: "bk-nationalrat",
     name: "Bundeskanzlei, Nationalratswahlen",
     url: "https://www.bk.admin.ch/de/nationalratswahlen",
-    readOn: READ,
+    readOn: "2026-12-06",
+  },
+  {
+    id: "bk-nationalrat-2027",
+    name: "Bundeskanzlei, Nationalratswahlen 2027, veröffentlicht am 28. Oktober 2026",
+    url: "https://www.bk.admin.ch/de/nationalratswahlen-2027",
+    readOn: "2026-12-06",
+  },
+  {
+    id: "bbl-2026-2919",
+    name: "Kreisschreiben des Bundesrates an die Kantonsregierungen über die Gesamterneuerungswahl des Nationalrates vom 24. Oktober 2027 (BBl 2026 2919), vom 28. Oktober 2026",
+    url: "https://www.fedlex.admin.ch/eli/fga/2026/2919/de",
+    readOn: "2026-12-06",
+  },
+  {
+    id: "bk-leitfaden-2027",
+    name: "Bundeskanzlei, Nationalratswahlen vom 24. Oktober 2027, Leitfaden für kandidierende Gruppierungen, Bern, 28. Oktober 2026",
+    url: "https://www.bk.admin.ch/dam/de/sd-web/xCeTQDoFDib7/Leitfaden%20f%C3%BCr%20kandidierende%20Gruppierungen%202027.pdf",
+    readOn: "2026-12-06",
   },
   {
     id: "agvch",

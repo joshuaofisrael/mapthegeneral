@@ -6,12 +6,14 @@
  * count. This is our conservative editorial threshold, NOT a Google word rule.
  * National/election/live/results/trust pages are preserved. Nothing is deleted.
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { excludedCommuneLeafPaths } from "../data/ch/commune-quality";
 import { searchIndex } from "../src/lib/routes";
 import { applyRobotsMeta } from "../src/lib/indexing-policy";
 
 const OUT = path.join(process.cwd(), "out");
+const FORCED_COMMUNE_NOINDEX = excludedCommuneLeafPaths();
 const MIN_DISTINCT_WORDS = 200;
 // 8 Nov 2026 AdSense audit: national hubs are no longer exempt when thin.
 const MIN_HUB_DISTINCT_WORDS = 150;
@@ -51,7 +53,11 @@ for (const row of rows) {
   const protectedPage = PROTECTED_KINDS.has(row.kind) || /^\/[a-z]{2}\/[a-z]{2}\/(?:live|results|elections)(?:\/|$)/.test(row.route);
   const utility = row.kind === "search" || /^\/(?:404|contact\/thanks)\//.test(row.route);
   const thinHub = row.kind === "country" && row.distinctWords < MIN_HUB_DISTINCT_WORDS;
-  row.excluded = utility || thinHub || (!protectedPage && (row.distinctWords < MIN_DISTINCT_WORDS));
+  // Switzerland commune leaves without their own electorate, result, office,
+  // or boundary stay noindex even if a later edit pushes them over the word
+  // threshold. The pages remain on disk.
+  const boilerplateCommune = FORCED_COMMUNE_NOINDEX.has(row.route);
+  row.excluded = boilerplateCommune || utility || thinHub || (!protectedPage && (row.distinctWords < MIN_DISTINCT_WORDS));
   if (row.excluded) {
     excluded.add(row.route);
   }
@@ -91,11 +97,25 @@ for (const row of rows) {
 // earlier and can otherwise silently re-introduce low-value pages every deploy.
 for (const root of ["public", "out"]) {
   const dir = path.join(root,"sitemaps");
+  const emptied: string[] = [];
   for (const name of readdirSync(dir)) {
     if (!name.endsWith(".xml")) continue;
     const file = path.join(dir,name), before=readFileSync(file,"utf8");
     const after = before.replace(/\s*<url>\s*<loc>https:\/\/mapthegeneral\.com([^<]*)<\/loc>[\s\S]*?<\/url>/g, (tag,route) => excluded.has(route||"/") ? "" : tag);
+    if (!after.includes("<loc>")) {
+      unlinkSync(file);
+      emptied.push(name);
+      continue;
+    }
     if (before!==after) writeFileSync(file,after);
+  }
+  const indexFile = path.join(root,"sitemap.xml");
+  if (emptied.length && existsSync(indexFile)) {
+    let index = readFileSync(indexFile,"utf8");
+    for (const name of emptied) {
+      index = index.replace(new RegExp(`\\s*<sitemap>\\s*<loc>[^<]*/sitemaps/${name}</loc>[\\s\\S]*?</sitemap>`,"g"), "");
+    }
+    writeFileSync(indexFile, index);
   }
   const listFile = path.join(root,"search/indexnow-urls.json");
   if (existsSync(listFile)) {

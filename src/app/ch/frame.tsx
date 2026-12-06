@@ -22,6 +22,7 @@ export function ChFrame({
   lede,
   officeHref,
   sources,
+  checkedOn,
   children,
 }: {
   lang: ChLang;
@@ -32,6 +33,8 @@ export function ChFrame({
   lede?: string;
   officeHref: string;
   sources: SourceRef[];
+  /** English site date, such as "December 6, 2026", when this page was checked on its own. */
+  checkedOn?: string;
   children: ReactNode;
 }) {
   const copy = ui(lang);
@@ -47,7 +50,7 @@ export function ChFrame({
       <RouteHero country="ch" path={path} />
       <PageHeader eyebrow={eyebrow} title={title} lede={lede} />
       <ContentTrust
-        updated={localDate(SITE.lastUpdated, lang)}
+        updated={localDate(checkedOn ?? SITE.lastUpdated, lang)}
         pagePath={path}
         officeHref={officeHref}
         officeLabel={officeLabel(lang)}
