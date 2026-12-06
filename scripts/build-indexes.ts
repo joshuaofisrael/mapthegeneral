@@ -1,3 +1,4 @@
+import { excludedCommuneLeafPaths } from "../data/ch/commune-quality";
 import { votingEndedConfirmed } from "../src/data/release-status";
 import { execSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
@@ -102,13 +103,21 @@ function urlset(paths: string[]): string {
 }
 
 const allPaths = allPublicPaths();
-// The export-time publisher-quality gate prunes this full inventory after
-// rendering, using actual content rather than population or election dates.
-const paths = allPaths;
+// Commune leaves with no commune level electorate, result, office, or boundary
+// stay on the site and in on site search, and stay out of the sitemap.
+const hiddenCommunes = excludedCommuneLeafPaths();
+const paths = allPaths.filter((path) => !hiddenCommunes.has(path));
+const kindByPath = new Map(searchIndex().map((item) => [item.path, item.kind]));
+
+function bucketKey(path: string): string {
+  const kind = (kindByPath.get(path) ?? "page").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "page";
+  const match = path.match(/^\/([a-z]{2})\/([a-z]{2})\//);
+  return match ? `${match[1]}-${match[2]}-${kind}` : `global-${kind}`;
+}
+
 const buckets = new Map<string, string[]>();
 for (const path of paths) {
-  const match = path.match(/^\/([a-z]{2})\/([a-z]{2})\//);
-  const key = match ? `${match[1]}-${match[2]}` : "global";
+  const key = bucketKey(path);
   const list = buckets.get(key) ?? [];
   list.push(path);
   buckets.set(key, list);
@@ -157,7 +166,7 @@ const lines = [
   "",
   "## Pages",
   "",
-  ...allPaths.map((path) => {
+  ...paths.map((path) => {
     const entry = byPath.get(path);
     return `- [${entry?.title ?? path}](${absoluteUrl(path)})`;
   }),
@@ -174,24 +183,20 @@ const distinct = new Set(lastmodByPath.values());
 if (missingSources > 0) {
   console.log(`indexes: ${missingSources} paths had no source file; lastmod fell back to ${BUILD_DATE}`);
 }
-const beforeBuckets = new Map<string, number>();
-for (const path of allPaths) {
-  const match = path.match(/^\/([a-z]{2})\/([a-z]{2})\//);
-  const key = match ? `${match[1]}-${match[2]}` : "global";
-  beforeBuckets.set(key, (beforeBuckets.get(key) ?? 0) + 1);
-}
-const countryBefore = new Map<string, number>();
 const countryAfter = new Map<string, number>();
-for (const [key, count] of beforeBuckets) {
-  const country = key === "global" ? "global" : key.slice(0, 2);
-  countryBefore.set(country, (countryBefore.get(country) ?? 0) + count);
-}
 for (const name of bucketNames) {
-  const country = name === "global" ? "global" : name.slice(0, 2);
+  const country = name.startsWith("global") ? "global" : name.slice(0, 2);
   countryAfter.set(country, (countryAfter.get(country) ?? 0) + (buckets.get(name)?.length ?? 0));
 }
-console.log(`indexes: initial inventory ${paths.length} URLs; publisher-quality prunes non-substantive pages after export.`);
-console.log(`indexes: per country ${[...countryBefore.keys()].sort().map((country) => `${country} ${countryBefore.get(country)}`).join(", ")}`);
-console.log(
-  `indexes: files ${bucketNames.map((name) => `${name} ${beforeBuckets.get(name) ?? 0}→${buckets.get(name)?.length ?? 0}`).join(", ")}; lastmod days ${distinct.size}; index ${BUILD_DATE}`,
+const largest = bucketNames.reduce(
+  (best, name) => {
+    const count = buckets.get(name)?.length ?? 0;
+    return count > best.count ? { name, count } : best;
+  },
+  { name: "", count: 0 },
 );
+console.log(
+  `indexes: ${paths.length} sitemap URLs after omitting ${hiddenCommunes.size} Switzerland commune leaves; publisher-quality prunes other non-substantive pages after export.`,
+);
+console.log(`indexes: per country ${[...countryAfter.keys()].sort().map((country) => `${country} ${countryAfter.get(country)}`).join(", ")}`);
+console.log(`indexes: ${bucketNames.length} files by country, language, and page type; largest ${largest.name} ${largest.count}; lastmod days ${distinct.size}; index ${BUILD_DATE}`);

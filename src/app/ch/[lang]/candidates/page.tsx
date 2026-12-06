@@ -3,6 +3,7 @@ import { ChFrame } from "../../frame";
 import { asChLang } from "../../lang";
 import { chMetadata } from "../../meta";
 import { alphaCantons } from "../../../../../data/ch/cantons";
+import { CANDIDATE_SOURCE_IDS, candidateFiling, quorumRows } from "../../../../../data/ch/candidate-filing";
 import { cantonPath, chHome } from "../../../../../data/ch/search";
 import Link from "@/components/AnchorLink";
 import { sourceById, sourcesById } from "../../../../../data/ch/sources";
@@ -15,17 +16,10 @@ export const dynamicParams = false;
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const lang = asChLang((await params).lang);
-  const copy = ui(lang);
+  const filing = candidateFiling(lang);
   return chMetadata({
-    title: lang === "en" ? "Switzerland candidates" : copy.candidates,
-    description:
-      lang === "de"
-        ? "Keine Kandidaturenliste für den 24. Oktober 2027 war am 17. Oktober 2026 gelesen. Diese Seite nennt keine Namen."
-        : lang === "fr"
-          ? "Aucune liste de candidatures pour le 24 octobre 2027 n’avait été lue le 17 octobre 2026. Cette page ne donne aucun nom."
-          : lang === "it"
-            ? "Il 17 ottobre 2026 non era stata letta una lista di candidature per il 24 ottobre 2027. Questa pagina non indica nomi."
-            : "No candidacy list for 24 October 2027 had been read on 17 October 2026. This page names no one.",
+    title: filing.title,
+    description: filing.description,
     path: `${chHome(lang)}candidates/`,
     lang,
   });
@@ -34,8 +28,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 export default async function CandidatesPage({ params }: { params: Promise<{ lang: string }> }) {
   const lang = asChLang((await params).lang);
   const copy = ui(lang);
+  const filing = candidateFiling(lang);
   const path = `${chHome(lang)}candidates/`;
   const office = sourceById("bk-nationalrat");
+  const rows = quorumRows();
   return (
     <ChFrame
       lang={lang}
@@ -46,20 +42,44 @@ export default async function CandidatesPage({ params }: { params: Promise<{ lan
         { name: copy.switzerland, path: chHome(lang) },
         { name: copy.candidates, path },
       ]}
-      title={copy.candidates}
-      lede={
-        lang === "de"
-          ? "Einzelne Kandidaturen folgen erst, wenn eine amtliche Liste gelesen ist. Diese Ausgabe druckt keine Namen."
-          : lang === "fr"
-            ? "Les candidatures individuelles viendront lorsqu’une liste officielle aura été lue. Cette édition n’imprime aucun nom."
-            : lang === "it"
-              ? "Le candidature singole arriveranno quando sarà stata letta una lista ufficiale. Questa edizione non stampa nomi."
-              : "Individual candidacies will follow once an official list has been read. This release prints no names."
-      }
+      title={filing.title}
+      lede={filing.lede}
       officeHref={office.url}
-      sources={sourcesById(["bk-nationalrat", "admin-20250827"])}
+      sources={sourcesById([...CANDIDATE_SOURCE_IDS])}
+      checkedOn="December 6, 2026"
     >
       <GapNote label={copy.gap} text={copy.candidateGap} />
+      {filing.sections.map((section) => (
+        <section key={section.id}>
+          <h2 className="font-serif text-2xl font-semibold">{section.heading}</h2>
+          {section.paragraphs.map((paragraph) => (
+            <p key={paragraph.slice(0, 48)} className="mt-3 leading-7">
+              {paragraph}
+            </p>
+          ))}
+          {section.id === "signatures" ? (
+            <div className="mt-4 overflow-x-auto">
+              <table className="w-full text-sm">
+                <caption className="mb-2 text-left">{filing.tableCaption}</caption>
+                <thead>
+                  <tr>
+                    <th className="py-1 text-left font-semibold">{filing.cantonHeader}</th>
+                    <th className="py-1 text-right font-semibold">{filing.signatureHeader}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((row) => (
+                    <tr key={row.abbr} className="border-t border-line">
+                      <td className="py-1">{row.name}</td>
+                      <td className="py-1 text-right tabular-nums">{row.signatures}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
+        </section>
+      ))}
       <section>
         <h2 className="font-serif text-2xl font-semibold">{copy.cantons}</h2>
         <ul className="mt-4 columns-1 gap-x-8 text-sm sm:columns-2 lg:columns-3">

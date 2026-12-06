@@ -5,7 +5,7 @@
  * A shallow clone has no per-page git history, so those lastmod findings
  * are warnings there instead of a failed deploy.
  */
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ELECTION_SEO_PROFILES, addDays, isListedElection, isRecentlyHeld, isWithinDays } from "../src/data/election-seo";
 import { validateElectionHtml, existingImageUrl } from "../src/lib/election-seo-html";
@@ -65,46 +65,34 @@ if (!existsSync(indexPath)) {
   if (indexDay && indexDay < "2026-10-24") errors.push(`sitemap index lastmod ${indexDay} is stale`);
 
   const bucketDir = indexPath.endsWith("sitemap.xml") ? join(indexPath, "..", "sitemaps") : join(root, "public", "sitemaps");
-  const auFile = join(bucketDir, "au-en.xml");
-  const plFile = join(bucketDir, "pl-en.xml");
+  const files = existsSync(bucketDir) ? readdirSync(bucketDir).filter((name) => name.endsWith(".xml")) : [];
+  if (files.length === 0) errors.push(`no sitemap files in ${bucketDir}`);
   const dates = new Set<string>();
-  for (const file of [auFile, plFile, join(bucketDir, "pl-pl.xml")]) {
-    if (!existsSync(file)) {
-      errors.push(`missing sitemap ${file}`);
-      continue;
-    }
-    const xml = readFileSync(file, "utf8");
-    for (const match of xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) dates.add(match[1]);
-    for (const path of [
-      "https://mapthegeneral.com/au/en/elections/victoria-2026/",
-      "https://mapthegeneral.com/pl/en/elections/senat-20-2026/",
-      "https://mapthegeneral.com/pl/pl/elections/senat-20-2026/",
-    ]) {
-      const row = xml.match(new RegExp(`<loc>${path}</loc><lastmod>([^<]+)</lastmod>`));
-      if (!row) continue;
-      if (row[1] < "2026-10-24") lastmodFindings.push(`${path} lastmod ${row[1]} is still stale`);
+  const byLoc = new Map<string, string>();
+  for (const name of files) {
+    const xml = readFileSync(join(bucketDir, name), "utf8");
+    for (const match of xml.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)) {
+      dates.add(match[2]);
+      byLoc.set(match[1], match[2]);
     }
   }
   if (dates.size < 2) lastmodFindings.push(`expected real per-page lastmod values, found ${[...dates].join(", ") || "none"}`);
 
-  for (const [file, loc, fresh] of [
-    ["ca-en.xml", "https://mapthegeneral.com/ca/en/elections/bc-2026/", "2026-10-25"],
-    ["ca-fr.xml", "https://mapthegeneral.com/ca/fr/elections/bc-2026/", "2026-10-25"],
-    ["it-en.xml", "https://mapthegeneral.com/it/en/elections/camera-chieti-2026/", "2026-10-26"],
-    ["it-it.xml", "https://mapthegeneral.com/it/it/elections/camera-chieti-2026/", "2026-10-26"],
+  for (const [loc, fresh] of [
+    ["https://mapthegeneral.com/au/en/elections/victoria-2026/", "2026-10-24"],
+    ["https://mapthegeneral.com/pl/en/elections/senat-20-2026/", "2026-10-24"],
+    ["https://mapthegeneral.com/pl/pl/elections/senat-20-2026/", "2026-10-24"],
+    ["https://mapthegeneral.com/ca/en/elections/bc-2026/", "2026-10-25"],
+    ["https://mapthegeneral.com/ca/fr/elections/bc-2026/", "2026-10-25"],
+    ["https://mapthegeneral.com/it/en/elections/camera-chieti-2026/", "2026-10-26"],
+    ["https://mapthegeneral.com/it/it/elections/camera-chieti-2026/", "2026-10-26"],
   ] as const) {
-    const xmlPath = join(bucketDir, file);
-    if (!existsSync(xmlPath)) {
-      errors.push(`missing sitemap ${xmlPath}`);
+    const day = byLoc.get(loc);
+    if (!day) {
+      errors.push(`sitemap is missing ${loc}`);
       continue;
     }
-    const xml = readFileSync(xmlPath, "utf8");
-    const row = xml.match(new RegExp(`<loc>${loc}</loc><lastmod>([^<]+)</lastmod>`));
-    if (!row) {
-      errors.push(`${file} is missing ${loc}`);
-      continue;
-    }
-    if (row[1] < fresh) lastmodFindings.push(`${loc} lastmod ${row[1]} is still stale`);
+    if (day < fresh) lastmodFindings.push(`${loc} lastmod ${day} is still stale`);
   }
 }
 

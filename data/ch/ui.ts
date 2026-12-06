@@ -48,7 +48,7 @@ const UI = {
     districtGap:
       "Gemeindeseiten sind in dieser Ausgabe nicht veröffentlicht. Die Zahl der politischen Gemeinden steht im amtlichen Gemeindeverzeichnis.",
     candidateGap:
-      "Für die Nationalratswahlen vom 24. Oktober 2027 lag am 17. Oktober 2026 keine offizielle Kandidatinnen- und Kandidatenliste vor, die diese Seite abdrucken könnte.",
+      "Für die Nationalratswahlen vom 24. Oktober 2027 wird keine Namensliste gedruckt. Die Seiten der Bundeskanzlei, gelesen am 6. Dezember 2026, veröffentlichen keine.",
     governmentGap:
       "Die Namen der amtierenden Kantonsregierung und die Sitzzahlen des Kantonsparlaments werden hier nicht abgedruckt. Am 17. Oktober 2026 war dafür kein einzelnes bundesamtliches Verzeichnis gelesen worden.",
     cantonalElectionGap:
@@ -85,7 +85,7 @@ const UI = {
     districtGap:
       "Les pages des communes ne sont pas publiées dans cette édition. Le chiffre des communes politiques figure dans le répertoire officiel des communes.",
     candidateGap:
-      "Au 17 octobre 2026, aucune liste officielle de candidatures pour l’élection du Conseil national du 24 octobre 2027 n’avait été lue pour être reproduite ici.",
+      "Aucune liste de noms pour l’élection du Conseil national du 24 octobre 2027 n’est imprimée. Les pages de la Chancellerie fédérale, lues le 6 décembre 2026, n’en publient pas.",
     governmentGap:
       "Les noms du gouvernement cantonal en fonction et le nombre de sièges du parlement cantonal ne sont pas reproduits. Aucun répertoire fédéral unique n’avait été lu à cette fin le 17 octobre 2026.",
     cantonalElectionGap:
@@ -122,7 +122,7 @@ const UI = {
     districtGap:
       "Le pagine dei comuni non sono pubblicate in questa edizione. La cifra dei comuni politici sta nel repertorio ufficiale dei comuni.",
     candidateGap:
-      "Il 17 ottobre 2026 non era stata letta una lista ufficiale di candidature per l’elezione del Consiglio nazionale del 24 ottobre 2027 da riprodurre qui.",
+      "Nessun elenco di nomi per l’elezione del Consiglio nazionale del 24 ottobre 2027 è stampato. Le pagine della Cancelleria federale, lette il 6 dicembre 2026, non ne pubblicano uno.",
     governmentGap:
       "I nomi del governo cantonale in carica e il numero di seggi del parlamento cantonale non sono riprodotti. Il 17 ottobre 2026 non era stato letto un unico repertorio federale a questo scopo.",
     cantonalElectionGap:
@@ -159,7 +159,7 @@ const UI = {
     districtGap:
       "Municipality pages are not published in this release. The count of political municipalities is in the official commune register.",
     candidateGap:
-      "No official candidacy list for the National Council election of 24 October 2027 had been read for reprinting on 17 October 2026.",
+      "No list of names for the National Council election of 24 October 2027 is printed. The Federal Chancellery pages, read on 6 December 2026, do not publish one.",
     governmentGap:
       "The names of the sitting cantonal government and the seat count of the cantonal parliament are not copied here. No single federal directory of those offices had been read for that purpose on 17 October 2026.",
     cantonalElectionGap:

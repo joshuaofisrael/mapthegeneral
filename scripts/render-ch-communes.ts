@@ -20,6 +20,7 @@ import { withLegalFooter } from "../src/lib/legal-footer";
 import { GA_HEAD_TAGS } from "../src/lib/google-analytics";
 import { nearbyIds, nearbyPlacesParagraph } from "../src/lib/nearby-html";
 import { socialMetaTags } from "../src/lib/social";
+import { communeHasLocalValue } from "../data/ch/commune-quality";
 import {
   communeHeading,
   communeListMarkup,
@@ -225,6 +226,7 @@ function pageDocument(input: {
   /** ISO date of the FSO register copy cited on this page. Defaults to the earlier chunk. */
   registerRead?: "2026-10-19" | "2026-10-25" | "2026-10-26";
   sourceIds?: readonly string[];
+  robots?: "index,follow" | "noindex,follow";
 }): string {
   const copy = ui(input.lang);
   const trust = trustCopy(input.lang);
@@ -272,7 +274,7 @@ function pageDocument(input: {
 <link rel="canonical" href="${esc(canonical)}">
 ${alternates}
 <link rel="alternate" hreflang="x-default" href="${esc(xDefault)}">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="${input.robots ?? "index,follow"}">
 <meta property="og:title" content="${esc(`${input.title} · ${SITE.name}`)}">
 <meta property="og:description" content="${esc(input.description)}">
 <meta property="og:url" content="${esc(canonical)}">
@@ -375,7 +377,8 @@ ${nearbyPlacesParagraph(
 `;
   const registerRead = communeRegisterRead(commune.canton);
   const sourceIds = [...SOURCE_IDS, ...extraCommuneSourceIds(commune.canton)];
-  return pageDocument({ lang, path, title: commune.name, description, crumbs, body, registerRead, sourceIds });
+  const robots = communeHasLocalValue(commune.bfs) ? "index,follow" : "noindex,follow";
+  return pageDocument({ lang, path, title: commune.name, description, crumbs, body, registerRead, sourceIds, robots });
 }
 
 function indexPage(lang: ChLang, sample: Commune): string {
