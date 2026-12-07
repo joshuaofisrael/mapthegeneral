@@ -5,11 +5,14 @@ import { PageHeader } from "@/components/PageHeader";
 import { SITE } from "@/data/legal-entity";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata({
-  title: "Message sent",
-  description: `Thank you for contacting ${SITE.name}. Your message was sent to the ${SITE.name} team.`,
-  path: "/contact/thanks",
-});
+export const metadata = {
+  ...pageMetadata({
+    title: "Message sent",
+    description: `Thank you for contacting ${SITE.name}. Your message was sent to the ${SITE.name} team.`,
+    path: "/contact/thanks",
+  }),
+  robots: { index: false, follow: true },
+};
 
 export default function ContactThanksPage() {
   return (

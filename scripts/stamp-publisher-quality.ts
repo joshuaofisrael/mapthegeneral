@@ -49,7 +49,7 @@ const byCountry:Record<string,{noindex:number; kept:number}> = {};
 for (const row of rows) {
   row.distinctWords = row.paragraphs.filter(p => p.words >= 12 && (frequencies.get(p.key)??0) <= 3).reduce((a,p)=>a+p.words,0);
   const protectedPage = PROTECTED_KINDS.has(row.kind) || /^\/[a-z]{2}\/[a-z]{2}\/(?:live|results|elections)(?:\/|$)/.test(row.route);
-  const utility = row.kind === "search" || /^\/(?:404|contact\/thanks)\//.test(row.route);
+  const utility = row.kind === "search" || /^\/(?:404|contact\/thanks|updates\/thanks)\//.test(row.route);
   const thinHub = row.kind === "country" && row.distinctWords < MIN_HUB_DISTINCT_WORDS;
   row.excluded = utility || thinHub || (!protectedPage && (row.distinctWords < MIN_DISTINCT_WORDS));
   if (row.excluded) {
