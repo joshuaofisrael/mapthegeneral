@@ -15,12 +15,12 @@ function redirectHtml(targetPath: string): string {
 <html lang="en">
 <head>
 <meta charset="utf-8">
+${GA_HEAD_TAGS}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Map the General</title>
 <link rel="canonical" href="${canonical}">
 <meta name="robots" content="noindex, follow">
 <meta http-equiv="refresh" content="0; url=${targetPath}">
-${GA_HEAD_TAGS}
 </head>
 <body>
 <p><a href="${targetPath}">Map the General</a></p>

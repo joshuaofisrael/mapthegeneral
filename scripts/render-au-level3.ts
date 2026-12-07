@@ -92,6 +92,7 @@ function shell(input: {
 <html lang="en">
 <head>
 <meta charset="utf-8">
+${GA_HEAD_TAGS}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(pageTitle)}</title>
 <meta name="description" content="${esc(input.description)}">
@@ -108,7 +109,6 @@ function shell(input: {
 ${socialMetaTags()}
 <link rel="stylesheet" href="/place.css">
 <script type="application/ld+json">${jsonLd}</script>
-${GA_HEAD_TAGS}
 </head>
 <body>
 <p class="banner">Unofficial information. Confirm with your <a href="${esc(input.officeHref)}">official election office</a>.</p>

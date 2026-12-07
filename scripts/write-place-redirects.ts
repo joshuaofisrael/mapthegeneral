@@ -82,12 +82,12 @@ function redirectHtml(targetPath: string, label: string, canonicalUrl: string, l
 <html lang="${escapeHtml(lang)}">
 <head>
 <meta charset="utf-8">
+${GA_HEAD_TAGS}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(label)}</title>
 <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
 <meta name="robots" content="noindex, follow">
 <meta http-equiv="refresh" content="0; url=${href}">
-${GA_HEAD_TAGS}
 </head>
 <body>
 <p><a href="${href}">${escapeHtml(label)}</a></p>

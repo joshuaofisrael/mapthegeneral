@@ -152,6 +152,7 @@ function shell(input: {
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
+${GA_HEAD_TAGS}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(pageTitle)}</title>
 <meta name="description" content="${esc(description)}">
@@ -169,7 +170,6 @@ function shell(input: {
 ${socialMetaTags()}
 <link rel="stylesheet" href="/place.css">
 <script type="application/ld+json">${jsonLd(crumbs)}</script>
-${GA_HEAD_TAGS}
 </head>
 <body>
 <p class="banner">${banner}</p>

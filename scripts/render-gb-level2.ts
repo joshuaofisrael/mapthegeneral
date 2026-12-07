@@ -96,6 +96,7 @@ function page(input: {
 <html lang="en">
 <head>
 <meta charset="utf-8">
+${GA_HEAD_TAGS}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(socialTitle)}</title>
 <meta name="description" content="${esc(input.description)}">
@@ -112,7 +113,6 @@ function page(input: {
 ${socialMetaTags()}
 <link rel="stylesheet" href="/gb/place.css">
 <script type="application/ld+json">${jsonLd}</script>
-${GA_HEAD_TAGS}
 </head>
 <body>
 <p class="banner">${esc(SITE.officialNotUs).replace("official election office", `<a href="${OFFICE}">official election office</a>`)}</p>

@@ -1,22 +1,17 @@
-import { GA_MEASUREMENT_ID, GA_WINDOW_ID } from "@/lib/google-analytics";
+import { GA_CONSENT_INLINE, GA_GTAG_SRC } from "@/lib/google-analytics";
 
 export { CONSENT_STORAGE_KEY, GA_MEASUREMENT_ID } from "@/lib/google-analytics";
 
 /**
- * Sitewide head tags for the cookie banner. gtag.js is not in the page.
- * public/consent.js loads it only after the visitor clicks Accept, so a normal
- * pageview does not call Google. The measurement id string has to stay in the
- * HTML for scripts/check-ga.ts.
+ * Sitewide head tags. gtag.js loads on every visit. Consent defaults run in the
+ * blocking script before the library, and a stored Reject is applied before config.
+ * public/consent.js only updates consent when the visitor clicks Accept or Reject.
  */
 export function GoogleAnalyticsHead() {
   return (
     <>
-      <script
-        data-ga-loader="1"
-        dangerouslySetInnerHTML={{
-          __html: `window.${GA_WINDOW_ID}=${JSON.stringify(GA_MEASUREMENT_ID)};`,
-        }}
-      />
+      <script data-ga-loader="1" dangerouslySetInnerHTML={{ __html: GA_CONSENT_INLINE }} />
+      <script async data-ga-loader="1" src={GA_GTAG_SRC} />
       <script data-ga-loader="1" defer src="/consent.js" />
     </>
   );

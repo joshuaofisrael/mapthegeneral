@@ -1,7 +1,8 @@
 /**
- * After `next build` and after place-redirect stubs are written, insert the
- * GA measurement id and consent.js into any exported HTML page that lacks them.
- * Includes noindex pages and redirect stubs. Does not edit AdSense tags.
+ * After `next build` and after place-redirect stubs are written, put the
+ * unconditional gtag.js snippet in every exported HTML page.
+ * Replaces the old loader that only set the measurement id.
+ * Includes noindex pages and redirect stubs. Does not edit AdSense or Ezoic tags.
  */
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";

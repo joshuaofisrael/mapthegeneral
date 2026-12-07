@@ -1,7 +1,8 @@
-/* Map the General cookie banner for Google Analytics (Consent Mode v2).
-   The Google tag is downloaded only after "Accept". Reject and no choice
-   do not load gtag.js and do not send a cookieless hit. The choice is kept
-   in localStorage. Any element with data-consent-open reopens the banner.
+/* Map the General cookie banner for Google Analytics (Consent Mode v2, advanced).
+   gtag.js is already in the page. This file does not download it.
+   Accept grants analytics_storage. Reject denies it. Ads storage stays denied.
+   The choice is kept in localStorage. A stored Reject is applied in the head,
+   before gtag config. Any element with data-consent-open reopens the banner.
    Copy follows the page language: the second path segment (/es/en/, /il/he/)
    or, failing that, <html lang>. */
 (function () {
@@ -11,7 +12,7 @@
   var COPY = {
     en: {
       aria: "Cookie choices",
-      body: "We use Google Analytics cookies to count visits, only if you accept. The Google script loads only after Accept. Cloudflare Web Analytics (cookieless) runs either way. ",
+      body: "Google Analytics loads on every visit. In the EEA, the UK and Switzerland, analytics cookies are set only after Accept, and before that only cookieless pings are sent. Elsewhere, analytics is on by default. Reject turns it off. Cloudflare Web Analytics (cookieless) runs either way. ",
       privacy: "Privacy Policy",
       href: "/privacy/#google-analytics",
       accept: "Accept",
@@ -20,7 +21,7 @@
     },
     es: {
       aria: "Opciones de cookies",
-      body: "Usamos cookies de Google Analytics para contar visitas, solo si acepta. El script de Google se carga solo después de Aceptar. Cloudflare Web Analytics (sin cookies) funciona igual. ",
+      body: "Google Analytics se carga en cada visita. En el EEE, el Reino Unido y Suiza, las cookies de analítica se guardan solo después de Aceptar, y antes solo se envían mediciones sin cookies. En otros lugares la analítica está activa salvo que rechace. Cloudflare Web Analytics (sin cookies) funciona igual. ",
       privacy: "Política de privacidad",
       href: "/privacy/#google-analytics-es",
       accept: "Aceptar",
@@ -29,7 +30,7 @@
     },
     fr: {
       aria: "Choix de cookies",
-      body: "Nous utilisons des cookies Google Analytics pour compter les visites, seulement si vous acceptez. Le script Google se charge seulement après Accepter. Cloudflare Web Analytics (sans cookies) fonctionne dans tous les cas. ",
+      body: "Google Analytics se charge à chaque visite. Dans l'EEE, au Royaume-Uni et en Suisse, les cookies d'analytique ne sont déposés qu'après Accepter. Avant cela, seuls des signaux sans cookies sont envoyés. Ailleurs, l'analytique est active sauf si vous refusez. Cloudflare Web Analytics (sans cookies) fonctionne dans tous les cas. ",
       privacy: "Politique de confidentialité",
       href: "/privacy/#google-analytics-fr",
       accept: "Accepter",
@@ -38,7 +39,7 @@
     },
     de: {
       aria: "Cookie-Auswahl",
-      body: "Wir verwenden Google-Analytics-Cookies, um Besuche zu zählen, nur wenn Sie akzeptieren. Das Google-Skript lädt erst nach Akzeptieren. Cloudflare Web Analytics (ohne Cookies) läuft in jedem Fall. ",
+      body: "Google Analytics wird bei jedem Besuch geladen. Im EWR, im Vereinigten Königreich und in der Schweiz werden Cookies für die Analyse erst nach Akzeptieren gesetzt. Davor werden nur Aufrufe ohne Cookies gesendet. Anderswo ist die Analyse an, bis Sie ablehnen. Cloudflare Web Analytics (ohne Cookies) läuft in jedem Fall. ",
       privacy: "Datenschutzerklärung",
       href: "/privacy/#google-analytics-de",
       accept: "Akzeptieren",
@@ -47,7 +48,7 @@
     },
     it: {
       aria: "Scelte sui cookie",
-      body: "Usiamo cookie di Google Analytics per contare le visite, solo se accetti. Lo script di Google si carica solo dopo Accetta. Cloudflare Web Analytics (senza cookie) funziona in ogni caso. ",
+      body: "Google Analytics si carica a ogni visita. Nello SEE, nel Regno Unito e in Svizzera, i cookie di analisi sono impostati solo dopo Accetta. Prima vengono inviati solo ping senza cookie. Altrove l'analisi è attiva, salvo un rifiuto. Cloudflare Web Analytics (senza cookie) funziona in ogni caso. ",
       privacy: "Informativa sulla privacy",
       href: "/privacy/#google-analytics-it",
       accept: "Accetta",
@@ -56,7 +57,7 @@
     },
     pl: {
       aria: "Ustawienia cookies",
-      body: "Używamy plików cookie Google Analytics, aby liczyć odwiedziny, tylko jeśli akceptujesz. Skrypt Google ładuje się dopiero po Akceptuj. Cloudflare Web Analytics (bez plików cookie) działa zawsze. ",
+      body: "Google Analytics ładuje się przy każdej wizycie. W EOG, Wielkiej Brytanii i Szwajcarii pliki cookie analityki są ustawiane dopiero po Akceptuj. Wcześniej wysyłane są tylko sygnały bez plików cookie. Gdzie indziej analityka jest włączona, chyba że odrzucisz. Cloudflare Web Analytics (bez plików cookie) działa zawsze. ",
       privacy: "Polityka prywatności",
       href: "/privacy/#google-analytics-pl",
       accept: "Akceptuj",
@@ -65,7 +66,7 @@
     },
     pt: {
       aria: "Opções de cookies",
-      body: "Usamos cookies do Google Analytics para contar visitas, somente se você aceitar. O script do Google é carregado só depois de Aceitar. O Cloudflare Web Analytics (sem cookies) funciona de qualquer forma. ",
+      body: "O Google Analytics carrega em cada visita. No EEE, no Reino Unido e na Suíça, os cookies de analítica só são definidos depois de Aceitar. Antes disso só são enviados sinais sem cookies. Nos outros lugares a analítica fica ativa, salvo se recusar. O Cloudflare Web Analytics (sem cookies) funciona de qualquer forma. ",
       privacy: "Política de privacidade",
       href: "/privacy/#google-analytics",
       accept: "Aceitar",
@@ -74,7 +75,7 @@
     },
     he: {
       aria: "בחירת עוגיות",
-      body: "אנחנו משתמשים בעוגיות של Google Analytics כדי לספור ביקורים, רק אם תאשרו. הסקריפט של Google נטען רק אחרי אישור. Cloudflare Web Analytics (בלי עוגיות) פועל בכל מקרה. ",
+      body: "Google Analytics נטען בכל ביקור. באזור הכלכלי האירופי, בבריטניה ובשווייץ עוגיות האנליטיקה נשמרות רק אחרי אישור. לפני כן נשלחים רק אותות בלי עוגיות. במקומות אחרים האנליטיקה פעילה, אלא אם דוחים. Cloudflare Web Analytics (בלי עוגיות) פועל בכל מקרה. ",
       privacy: "מדיניות פרטיות",
       href: "/privacy/#google-analytics",
       accept: "אישור",
@@ -83,7 +84,7 @@
     },
     sr: {
       aria: "Izbor kolačića",
-      body: "Koristimo kolačiće Google Analytics da bismo brojali posete, samo ako prihvatite. Google skripta se učitava tek posle Prihvati. Cloudflare Web Analytics (bez kolačića) radi u svakom slučaju. ",
+      body: "Google Analytics se učitava pri svakoj poseti. U EEP, Ujedinjenom Kraljevstvu i Švajcarskoj kolačići analitike se postavljaju tek posle Prihvati. Pre toga šalju se samo signali bez kolačića. Na drugim mestima analitika je uključena, osim ako odbijete. Cloudflare Web Analytics (bez kolačića) radi u svakom slučaju. ",
       privacy: "Politika privatnosti",
       href: "/privacy/#google-analytics",
       accept: "Prihvati",
@@ -92,7 +93,7 @@
     },
     et: {
       aria: "Küpsiste valik",
-      body: "Kasutame Google Analyticsi küpsiseid külastuste loendamiseks ainult siis, kui nõustute. Google'i skript laaditakse pärast nuppu Nõustun. Cloudflare Web Analytics (küpsisteta) töötab igal juhul. ",
+      body: "Google Analytics laaditakse igal külastusel. EMPs, Ühendkuningriigis ja Šveitsis seatakse analüütikaküpsised alles pärast nuppu Nõustun. Enne seda saadetakse ainult küpsisteta signaalid. Mujal on analüütika sees, kuni keeldute. Cloudflare Web Analytics (küpsisteta) töötab igal juhul. ",
       privacy: "Privaatsus",
       href: "/privacy/#google-analytics",
       accept: "Nõustun",
@@ -101,7 +102,7 @@
     },
     nl: {
       aria: "Cookiekeuze",
-      body: "We gebruiken cookies van Google Analytics om bezoeken te tellen, alleen als u akkoord gaat. Het Google-script laadt pas na Akkoord. Cloudflare Web Analytics (zonder cookies) werkt hoe dan ook. ",
+      body: "Google Analytics laadt bij elk bezoek. In de EER, het Verenigd Koninkrijk en Zwitserland worden analysecookies pas na Akkoord geplaatst. Daarvoor worden alleen cookieloze pings verstuurd. Elders staat analyse aan, tenzij u weigert. Cloudflare Web Analytics (zonder cookies) werkt hoe dan ook. ",
       privacy: "Privacy",
       href: "/privacy/#google-analytics",
       accept: "Akkoord",
@@ -110,7 +111,7 @@
     },
     fi: {
       aria: "Evästevalinta",
-      body: "Käytämme Google Analytics -evästeitä käyntien laskemiseen vain, jos hyväksytte. Googlen skripti latautuu vasta Hyväksy-painikkeen jälkeen. Cloudflare Web Analytics (ilman evästeitä) toimii joka tapauksessa. ",
+      body: "Google Analytics latautuu joka käynnillä. ETA-alueella, Yhdistyneessä kuningaskunnassa ja Sveitsissä analytiikkaevästeet asetetaan vasta Hyväksy-painikkeen jälkeen. Sitä ennen lähetetään vain evästeettömiä pingejä. Muualla analytiikka on päällä, ellette hylkää. Cloudflare Web Analytics (ilman evästeitä) toimii joka tapauksessa. ",
       privacy: "Tietosuoja",
       href: "/privacy/#google-analytics",
       accept: "Hyväksy",
@@ -119,7 +120,7 @@
     },
     bg: {
       aria: "Избор за бисквитки",
-      body: "Използваме бисквитки на Google Analytics, за да броим посещенията, само ако приемете. Скриптът на Google се зарежда само след Приемам. Cloudflare Web Analytics (без бисквитки) работи и в двата случая. ",
+      body: "Google Analytics се зарежда при всяко посещение. В ЕИП, Обединеното кралство и Швейцария бисквитките за анализ се задават само след Приемам. Преди това се изпращат само сигнали без бисквитки. На други места анализът е включен, освен ако откажете. Cloudflare Web Analytics (без бисквитки) работи и в двата случая. ",
       privacy: "Политика за поверителност",
       href: "/privacy/#google-analytics",
       accept: "Приемам",
@@ -135,38 +136,11 @@
     try { localStorage.setItem(KEY, v); } catch (e) {}
   }
   function gtagSafe() {
-    if (typeof window.gtag === "function") window.gtag.apply(null, arguments);
-  }
-  function loadGa() {
-    if (window.__mtgGaId) window["ga-disable-" + window.__mtgGaId] = false;
-    if (window.__mtgGaLoaded) return;
-    var id = window.__mtgGaId;
-    if (!id) return;
-    window.__mtgGaLoaded = true;
     window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag("consent", "default", {
-      ad_storage: "denied",
-      ad_user_data: "denied",
-      ad_personalization: "denied",
-      analytics_storage: "denied",
-      functionality_storage: "denied",
-      personalization_storage: "denied",
-      security_storage: "granted",
-      wait_for_update: 500
-    });
-    window.gtag("set", "ads_data_redaction", true);
-    window.gtag("set", "url_passthrough", false);
-    window.gtag("consent", "update", { analytics_storage: "granted" });
-    window.gtag("js", new Date());
-    window.gtag("config", id, {
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false
-    });
-    var s = document.createElement("script");
-    s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
-    document.head.appendChild(s);
+    if (typeof window.gtag !== "function") {
+      window.gtag = function () { window.dataLayer.push(arguments); };
+    }
+    window.gtag.apply(null, arguments);
   }
   function clearGaCookies() {
     var host = location.hostname.replace(/^www\./, "");
@@ -211,13 +185,11 @@
   }
   function choose(v) {
     save(v);
-    if (v === "granted") loadGa();
-    else {
-      // Withdrawal: disable the loaded tag first so the consent update
-      // itself and any page-exit hit send nothing to Google.
-      if (window.__mtgGaId) window["ga-disable-" + window.__mtgGaId] = true;
+    if (v === "denied") {
       gtagSafe("consent", "update", { analytics_storage: "denied" });
       clearGaCookies();
+    } else {
+      gtagSafe("consent", "update", { analytics_storage: "granted" });
     }
     close();
   }
@@ -268,10 +240,9 @@
     return !!document.querySelector('meta[http-equiv="refresh"]');
   }
   function init() {
-    var v = read();
-    if (v === "granted") loadGa();
     if (isInstantRedirect()) return;
     ensureFooterControl();
+    var v = read();
     if (v !== "granted" && v !== "denied") show(false);
   }
   // Next.js hydrates the server HTML on DOMContentLoaded. Inserting the banner
