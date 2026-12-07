@@ -128,6 +128,7 @@ function pageDocument(input: {
 <html lang="${input.lang}">
 <head>
 <meta charset="utf-8">
+${GA_HEAD_TAGS}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(input.title)} · ${esc(SITE.name)}</title>
 <meta name="description" content="${esc(input.description)}">
@@ -144,7 +145,6 @@ ${alternates}
 ${socialMetaTags()}
 <link rel="stylesheet" href="/place.css">
 <script type="application/ld+json">${jsonLd}</script>
-${GA_HEAD_TAGS}
 </head>
 <body>
 <p class="banner">${esc(trust.before)}<a href="${esc(OFFICE)}">${esc(trust.link)}</a>${esc(trust.after)}</p>

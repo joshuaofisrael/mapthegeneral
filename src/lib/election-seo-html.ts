@@ -220,6 +220,7 @@ export function renderElectionHtml(profile: ElectionSeoProfile, page: ElectionSe
 <html lang="${esc(page.htmlLang)}">
 <head>
 <meta charset="utf-8">
+${GA_HEAD_TAGS}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(pageTitle)}</title>
 <meta name="description" content="${esc(page.description)}">
@@ -237,7 +238,7 @@ ${socialMetaTags(page.path)}
 ${modifiedHead}${jsonScript(breadcrumbJsonLd(page))}
 ${jsonScript(eventJsonLd(profile, page, imageUrl))}
 ${jsonScript(faqJsonLd(page))}
-${itemList ? `${jsonScript(itemList)}\n` : ""}${GA_HEAD_TAGS}
+${itemList ? `${jsonScript(itemList)}\n` : ""}
 </head>
 <body>
 <p class="banner">${esc(page.bannerBefore)}<a href="${esc(page.officeHref)}">${esc(page.bannerAfter)}</a>.</p>

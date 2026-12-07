@@ -110,6 +110,7 @@ function shell(opts: {
 <html lang="${opts.lang}">
 <head>
 <meta charset="utf-8">
+${GA_HEAD_TAGS}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(opts.title)}</title>
 <meta name="description" content="${esc(opts.description)}">
@@ -127,7 +128,6 @@ function shell(opts: {
 ${socialMetaTags()}
 <link rel="stylesheet" href="/place.css">
 <script type="application/ld+json">${jsonLd}</script>
-${GA_HEAD_TAGS}
 </head>
 <body>
 <p class="banner">${banner}</p>

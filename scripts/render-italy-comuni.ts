@@ -107,6 +107,7 @@ function shell(opts: {
 <html lang="${opts.lang}">
 <head>
 <meta charset="utf-8">
+${GA_HEAD_TAGS}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(opts.title)}</title>
 <meta name="description" content="${esc(opts.description)}">
@@ -124,7 +125,6 @@ function shell(opts: {
 ${socialMetaTags()}
 <link rel="stylesheet" href="/place.css">
 <script type="application/ld+json">${jsonLd}</script>
-${GA_HEAD_TAGS}
 </head>
 <body>
 <p class="banner">${it ? `Informazione non ufficiale. Confermarla con l'<a href="${OFFICE}">ufficio elettorale ufficiale</a>.` : esc(SITE.officialNotUs).replace("official election office", `<a href="${OFFICE}">official election office</a>`)}</p>

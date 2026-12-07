@@ -35,6 +35,7 @@ for (const hub of COUNTRY_HUBS) {
 <html lang="${esc(page.htmlLang)}">
 <head>
 <meta charset="utf-8">
+${GA_HEAD_TAGS}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(page.title)} · ${esc(SITE.name)}</title>
 <meta name="description" content="${esc(page.description)}">
@@ -49,7 +50,6 @@ ${alternates}
 <meta property="og:locale" content="${page.htmlLang === "bg" ? "bg_BG" : "en_GB"}">
 ${socialMetaTags(page.path)}
 <link rel="stylesheet" href="/place.css">
-${GA_HEAD_TAGS}
 </head>
 <body>
 <p class="banner">${esc(SITE.officialNotUs)}</p>
