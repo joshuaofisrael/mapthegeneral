@@ -13,7 +13,7 @@ function navClass(pathname: string, href: string) {
 }
 
 export function SiteHeader({ hubs }: { hubs: readonly CountryHubLink[] }) {
-  const pathname = usePathname();
+  const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
 
   return (
