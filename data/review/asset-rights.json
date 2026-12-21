@@ -30,6 +30,12 @@
       "origin": "original",
       "by": "us",
       "note": "Original site icon, hand-authored SVG."
+    },
+    {
+      "path": "src/app/favicon.ico",
+      "origin": "original",
+      "by": "us",
+      "note": "16 pixel bitmap of the same original site icon, drawn for browsers that request /favicon.ico."
     }
   ]
 }

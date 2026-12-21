@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, type FocusEvent as ReactFocusEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useEffect, useRef, type FocusEvent as ReactFocusEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import {
   countriesLabel,
   languageFromPath,
@@ -20,7 +20,9 @@ export function CountriesMenu({ hubs, menuId }: { hubs: readonly CountryHubLink[
   const lang = languageFromPath(pathname);
   const label = countriesLabel(lang);
   const detailsRef = useRef<HTMLDetailsElement>(null);
-  const listId = useId();
+  // A stable id. useId() renders `_R_…` into the static HTML and `_r_0_` in
+  // the browser, so hydration throws and Next discards the page.
+  const listId = `${menuId}-list`;
   const active = hubs.some((hub) => pathWithinHub(pathname, hub.href));
 
   useEffect(() => {

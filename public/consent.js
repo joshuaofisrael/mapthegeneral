@@ -274,24 +274,14 @@
     ensureFooterControl();
     if (v !== "granted" && v !== "denied") show(false);
   }
-  // Next.js hydrates the server HTML on DOMContentLoaded. Inserting the banner
-  // or a footer control before that makes React throw away the extra nodes.
-  // The load event is after hydration. Static pages use the same path.
   function boot() {
     setTimeout(init, 0);
   }
-  // First visit: show the banner as soon as the document is parsed, so it
-  // paints with the page instead of after load (it was the late largest
-  // paint on mobile). It is appended at the end of <body>, which React 19
-  // skips while hydrating; the footer control still waits for load.
-  function early() {
-    var v = read();
-    if (v === "granted" || v === "denied") return;
-    if (isInstantRedirect()) return;
-    show(false, true);
-  }
-  if (document.body) early();
-  else document.addEventListener("DOMContentLoaded", early);
+  // Next.js hydrates on the server HTML. Inserting #mtg-consent or a footer
+  // control before that hydration finishes makes React treat the document as
+  // a mismatch, throw away the static page, and client-render. If the flight
+  // payload is incomplete, that client render is an empty document. Wait for
+  // load, which is after hydration, on both Next pages and static HTML.
   if (document.readyState === "complete") boot();
   else window.addEventListener("load", boot);
 })();

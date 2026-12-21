@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteShell } from "@/components/SiteShell";
+import { StaticShellGuard } from "@/components/StaticShellGuard";
 import { SITE } from "@/data/site";
 import { GoogleAnalyticsHead } from "@/components/GoogleAnalytics";
 import "./globals.css";
@@ -75,6 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
+        <StaticShellGuard />
         <GoogleAnalyticsHead />
       </head>
       <body className={`${sourceSans.variable} ${sourceSerif.variable} font-sans`}>
