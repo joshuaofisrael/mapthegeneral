@@ -3,7 +3,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { SITE, absoluteUrl } from "@/data/site";
-import { STAGE_BADGE, formatPollingDay, recentElections, upcomingElections, type HubElection } from "@/data/results-hub";
+import { STAGE_BADGE, formatPollingDay, hubDisplayStage, hubResultLabel, recentElections, upcomingElections, type HubElection } from "@/data/results-hub";
 import { faqJsonLd } from "@/lib/format";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/metadata";
 
@@ -43,7 +43,7 @@ function ElectionCard({ item }: { item: HubElection }) {
   return (
     <li className="rounded-xl border border-line bg-paper-card p-5 shadow-card">
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-navy">
-        {STAGE_BADGE[item.stage]} · {formatPollingDay(item.pollingDay)}
+        {STAGE_BADGE[hubDisplayStage(item)]} · {formatPollingDay(item.pollingDay)}
       </p>
       <h3 className="mt-1 font-serif text-xl font-semibold">
         <Link className="hover:text-navy" href={href}>
@@ -54,7 +54,7 @@ function ElectionCard({ item }: { item: HubElection }) {
       <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
         {item.resultsPath ? (
           <Link className="text-navy underline" href={item.resultsPath}>
-            {item.searchLabel}
+            {hubResultLabel(item)}
           </Link>
         ) : null}
         <Link className="text-navy underline" href={item.guidePath}>

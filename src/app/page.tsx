@@ -16,13 +16,21 @@ import { ELECTION_WINDOWS } from "@/data/election-law";
 import { isListedElection, upcomingElectionCards, utcToday } from "@/data/election-seo";
 import { NIGHT_ELECTIONS } from "@/data/election-night";
 import { registryCountries } from "@/lib/country-registry";
-import { STAGE_BADGE, formatPollingDay, recentElections, upcomingElections } from "@/data/results-hub";
+import {
+  STAGE_BADGE,
+  electionGuideHref,
+  formatPollingDay,
+  hubDisplayStage,
+  hubResultLabel,
+  recentElections,
+  upcomingElections,
+} from "@/data/results-hub";
 import { pageMetadata } from "@/lib/metadata";
 import type { CSSProperties } from "react";
 
 /** Distinct from the site default so the unique-meta pass leaves the homepage alone. */
 const HOME_DESCRIPTION =
-  "Map the General: world election maps and live results. Latest counts from Israel and New Zealand, Spain on 29 November 2026, and the next elections. Unofficial.";
+  "Map the General: world election maps, latest results, and the next elections on the calendar. Unofficial.";
 
 export const metadata = pageMetadata({
   title: SITE.name,
@@ -43,7 +51,9 @@ export default function HomePage() {
   });
   const homeElections = [...nightCards, ...upcoming].sort((a, b) => a.label.localeCompare(b.label));
   const latest = recentElections().filter((item) => item.resultsPath).slice(0, 3);
-  const nextUp = upcomingElections().slice(0, 8);
+  const nextUp = upcomingElections();
+  const nextElection = nextUp[0];
+  const followingElections = nextUp.slice(1, 7);
   return (
     <div className="space-y-12">
       <JsonLd
@@ -72,6 +82,49 @@ export default function HomePage() {
           it does not call winners, and it does not tell you how to vote.
         </p>
         <p className="mt-3 text-sm leading-6 text-ink-muted">{SITE.officialNotUs}</p>
+        <section className="mt-8" aria-labelledby="home-next-elections">
+          <h2 id="home-next-elections" className="font-serif text-2xl font-semibold">
+            Next elections
+          </h2>
+          {nextElection ? (
+            <div className="mt-4 rounded-xl border-2 border-navy bg-paper-card p-5 shadow-sm">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-navy">
+                Next ·{" "}
+                <time dateTime={nextElection.pollingDay}>{formatPollingDay(nextElection.pollingDay)}</time>
+              </p>
+              <h3 className="mt-2 font-serif text-2xl font-semibold text-ink">
+                <Link className="hover:text-navy" href={electionGuideHref(nextElection)}>
+                  {nextElection.countryName}: {nextElection.name}
+                </Link>
+              </h3>
+            </div>
+          ) : (
+            <p className="mt-4 text-sm">
+              <Link className="font-medium text-navy underline" href="/election-calendar/">
+                Election calendar
+              </Link>
+            </p>
+          )}
+          {followingElections.length > 0 ? (
+            <ul className="mt-3 divide-y divide-line rounded-xl border border-line bg-paper-card text-sm">
+              {followingElections.map((item) => (
+                <li key={item.id} className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3">
+                  <Link className="font-semibold text-navy underline" href={electionGuideHref(item)}>
+                    {item.countryName}: {item.name}
+                  </Link>
+                  <time className="text-ink-muted" dateTime={item.pollingDay}>
+                    {formatPollingDay(item.pollingDay)}
+                  </time>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <p className="mt-3 text-sm">
+            <Link className="text-navy underline" href="/election-calendar/">
+              Full election calendar
+            </Link>
+          </p>
+        </section>
         <HomeElectionNight />
         <section className="mt-8" aria-labelledby="home-latest-results">
           <h2 id="home-latest-results" className="font-serif text-2xl font-semibold">
@@ -81,11 +134,11 @@ export default function HomePage() {
             {latest.map((item) => (
               <li key={item.id} className="rounded-xl border-2 border-navy/30 bg-paper-card p-5 shadow-card">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-navy">
-                  {STAGE_BADGE[item.stage]} · {formatPollingDay(item.pollingDay)}
+                  {STAGE_BADGE[hubDisplayStage(item)]} · {formatPollingDay(item.pollingDay)}
                 </p>
                 <h3 className="mt-1 font-serif text-xl font-semibold">
                   <Link className="hover:text-navy" href={item.resultsPath!}>
-                    {item.searchLabel}
+                    {hubResultLabel(item)}
                   </Link>
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-ink-muted">{item.stageNote}</p>
@@ -102,32 +155,11 @@ export default function HomePage() {
             </li>
           </ul>
         </section>
-        <section className="mt-8" aria-labelledby="home-next-elections">
-          <h2 id="home-next-elections" className="font-serif text-2xl font-semibold">
-            Next elections
-          </h2>
-          <ul className="mt-3 divide-y divide-line rounded-xl border border-line bg-paper-card text-sm">
-            {nextUp.map((item) => (
-              <li key={item.id} className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3">
-                <Link className="font-semibold text-navy underline" href={item.resultsPath ?? item.guidePath}>
-                  {item.resultsPath ? item.searchLabel : `${item.countryName}: ${item.name}`}
-                </Link>
-                <time className="text-ink-muted" dateTime={item.pollingDay}>
-                  {formatPollingDay(item.pollingDay)}
-                </time>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-3 text-sm">
-            <Link className="text-navy underline" href="/results/">
-              All election results
-            </Link>
-            {" · "}
-            <Link className="text-navy underline" href="/results/#calendar">
-              Full election calendar
-            </Link>
-          </p>
-        </section>
+        <p className="mt-8 text-sm">
+          <Link className="text-navy underline" href="/results/">
+            All election results
+          </Link>
+        </p>
         <EditorialPreview path="/" />
       </section>
 
