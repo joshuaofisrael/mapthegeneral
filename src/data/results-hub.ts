@@ -20,7 +20,7 @@ export type HubElection = {
   resultsPath?: string;
   /** Our guide to the election. */
   guidePath: string;
-  /** Search wording used for the link text, e.g. "Spain election results live". */
+  /** Search wording used for the link text, e.g. "Spain election results". */
   searchLabel: string;
   stage: HubStage;
   stageNote: string;
@@ -124,9 +124,9 @@ const OVERLAY: Record<string, Overlay> = {
     name: "General election",
     resultsPath: "/es/en/results/",
     guidePath: "/es/en/elections/cortes-generales-2026/",
-    searchLabel: "Spain election results live",
+    searchLabel: "Spain election results",
     stage: "awaiting",
-    stageNote: "350 Congress seats. Results come from the Ministry of the Interior after polls close.",
+    stageNote: "350 Congress seats. Results come from the Ministry of the Interior.",
   },
   "ch-2026-11-29": {
     name: "Federal popular vote",
@@ -209,6 +209,23 @@ export function recentElections(asOf = hubToday()): HubElection[] {
 /** Elections from today on, soonest first. */
 export function upcomingElections(asOf = hubToday()): HubElection[] {
   return HUB_ELECTIONS.filter((item) => item.pollingDay >= asOf);
+}
+
+/** Guide page when the election has one; otherwise the election calendar. */
+export function electionGuideHref(item: HubElection): string {
+  return item.guidePath || "/election-calendar/";
+}
+
+/** Homepage and hub labels drop leftover "live" wording once polling day has passed. */
+export function hubResultLabel(item: HubElection, asOf = hubToday()): string {
+  if (item.pollingDay >= asOf) return item.searchLabel;
+  return item.searchLabel.replace(/\s+live\b/gi, "").replace(/\s{2,}/g, " ").trim();
+}
+
+/** Awaiting copy is for elections still ahead. After polling day, show Held. */
+export function hubDisplayStage(item: HubElection, asOf = hubToday()): HubStage {
+  if (item.stage === "awaiting" && item.pollingDay < asOf) return "not-copied";
+  return item.stage;
 }
 
 export function formatPollingDay(iso: string): string {
