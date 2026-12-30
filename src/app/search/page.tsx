@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { Byline } from "@/components/Byline";
+import { CrossLinks } from "@/components/CrossLinks";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { SearchPanel } from "@/components/SearchPanel";
@@ -24,9 +26,23 @@ export default function SearchPage() {
         title="Search the guide"
         lede="Country, community, and province names. The index file is loaded in your browser."
       />
-      <Suspense fallback={<p className="text-sm text-ink-muted">Loading search.</p>}>
-        <SearchPanel postcodeNote={copy.postcodeGap} />
-      </Suspense>
+      <Byline className="mt-0" />
+      <div className="prose-legal mt-4">
+        <p>
+          Search is the place lookup for this site. Type a country, a community, a province, or a municipality. The
+          index is a file shipped with the site, and matching runs in your browser. A search is not an official
+          electoral roll, a voter-file check, or a registration lookup. Confirm a district or a polling place with
+          the official election office named on the country page.
+        </p>
+      </div>
+      <div className="mt-6">
+        <Suspense fallback={<p className="text-sm text-ink-muted">Loading search.</p>}>
+          <SearchPanel postcodeNote={copy.postcodeGap} />
+        </Suspense>
+      </div>
+      <div className="mt-8">
+        <CrossLinks omitHref="/search/" />
+      </div>
     </div>
   );
 }

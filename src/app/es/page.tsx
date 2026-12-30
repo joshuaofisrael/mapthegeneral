@@ -3,6 +3,7 @@ import { CountryHero } from "@/components/CountryHero";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ContentTrust } from "@/components/ContentTrust";
 import { JsonLd } from "@/components/JsonLd";
+import { CrossLinks } from "@/components/CrossLinks";
 import { PageHeader } from "@/components/PageHeader";
 import { SITE } from "@/data/site";
 import { sourceById } from "@/data/spain/sources";
@@ -56,6 +57,9 @@ export default function SpainCountryPage() {
           </p>
         </li>
       </ul>
+      <div className="mt-8">
+        <CrossLinks />
+      </div>
     </div>
   );
 }

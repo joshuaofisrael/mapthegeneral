@@ -1,13 +1,17 @@
 import { EditorialPreview } from "@/components/EditorialPreview";
 import { HomeElectionNight } from "@/components/HomeElectionNight";
 import Link from "@/components/AnchorLink";
+import { Byline } from "@/components/Byline";
 import { CountryHero } from "@/components/CountryHero";
+import { CrossLinks } from "@/components/CrossLinks";
 import { EmailSignup } from "@/components/EmailSignup";
 import { HomeFaq } from "@/components/HomeFaq";
 import { JsonLd } from "@/components/JsonLd";
+import { OfficialNotice } from "@/components/OfficialNotice";
 import { SearchBox } from "@/components/SearchBox";
 import { countryAccent } from "@/data/heroes";
 import { homeFaqJsonLd } from "@/data/home-faq";
+import { LEARN_EXTRA, learnCards } from "@/data/learn";
 import { SITE } from "@/data/site";
 import { MUNICIPALITY_PAGE_COUNT } from "@/data/spain/municipalities";
 import { COMMUNITIES } from "@/data/spain/places";
@@ -44,6 +48,34 @@ export default function HomePage() {
   const homeElections = [...nightCards, ...upcoming].sort((a, b) => a.label.localeCompare(b.label));
   const latest = recentElections().filter((item) => item.resultsPath).slice(0, 3);
   const nextUp = upcomingElections().slice(0, 8);
+  const explainers = learnCards().slice(0, 6);
+  const startCards = [
+    {
+      href: "/search/",
+      title: "Search places",
+      body: "Find a country, community, province, or municipality. Matching runs in the browser against a file shipped with the site.",
+    },
+    {
+      href: "/election-calendar/",
+      title: "Election calendar",
+      body: "Upcoming polling days in date order, each tied to the election authority or legal instrument cited on that election’s guide.",
+    },
+    {
+      href: "/countries/",
+      title: "Country hubs",
+      body: "Open a country guide for the elections, maps, and sources in this release. US midterm pages stay on Map the Midterms.",
+    },
+    {
+      href: "/results/",
+      title: "Election results",
+      body: "Latest counts copied from official election authorities, labelled preliminary or official final, with the time each figure was read.",
+    },
+    {
+      href: "/learn/",
+      title: "Explainers",
+      body: "How elections work in the countries this site covers. The wording is ours. The rules belong to the official pages cited on each guide.",
+    },
+  ];
   return (
     <div className="space-y-12">
       <JsonLd
@@ -57,21 +89,47 @@ export default function HomePage() {
         }}
       />
       <JsonLd data={homeFaqJsonLd} />
+      <section className="overflow-hidden rounded-2xl border border-navy-deep bg-navy-deep text-white shadow-card">
+        <div className="grid lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="order-2 px-5 py-8 sm:px-8 sm:py-10 lg:order-1 lg:py-12">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-navy-soft">
+              World election maps and live results
+            </p>
+            <h1 className="mt-3 max-w-xl font-serif text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+              Map the General: world election maps and live results
+            </h1>
+            <p className="mt-4 max-w-xl text-lg leading-8 text-white/85">
+              Election results as they are counted, copied from official election authorities with the time each
+              figure was read, plus guides to{" "}
+              <a className="font-medium text-white underline" href="#countries">
+                the countries covered so far
+              </a>
+              . {SITE.name} is unofficial and
+              independent. It is not affiliated with any government or election authority, it does not call winners,
+              and it does not tell you how to vote.
+            </p>
+            <p className="mt-3 text-sm leading-6 text-white/75">{SITE.officialNotUs}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              {startCards.map((cta) => (
+                <Link
+                  key={cta.href}
+                  href={cta.href}
+                  className="rounded-md bg-white px-4 py-2 text-sm font-semibold text-navy hover:bg-navy-soft"
+                >
+                  {cta.title}
+                </Link>
+              ))}
+            </div>
+          </div>
+          <div className="home-hero-visual order-1 bg-navy-deep lg:order-2">
+            <CountryHero code="es" priority sizes="(min-width: 1024px) 28rem, 100vw" framed={false} />
+          </div>
+        </div>
+      </section>
+      <Byline className="mt-0" />
+      <OfficialNotice />
+      <CrossLinks omitHref="/" />
       <section className="max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-navy">World election maps and live results</p>
-        <h1 className="mt-3 font-serif text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
-          Map the General: world election maps and live results
-        </h1>
-        <p className="mt-4 text-lg leading-8 text-ink-muted">
-          Election results as they are counted, copied from official election authorities with the time each figure
-          was read, plus guides to{" "}
-          <a className="font-medium text-navy underline" href="#countries">
-            the countries covered so far
-          </a>
-          . {SITE.name} is unofficial and independent. It is not affiliated with any government or election authority,
-          it does not call winners, and it does not tell you how to vote.
-        </p>
-        <p className="mt-3 text-sm leading-6 text-ink-muted">{SITE.officialNotUs}</p>
         <HomeElectionNight />
         <section className="mt-8" aria-labelledby="home-latest-results">
           <h2 id="home-latest-results" className="font-serif text-2xl font-semibold">
@@ -129,6 +187,22 @@ export default function HomePage() {
           </p>
         </section>
         <EditorialPreview path="/" />
+      </section>
+
+      <section>
+        <h2 className="font-serif text-2xl font-semibold">Where to start</h2>
+        <div className="mt-5 grid gap-4 md:grid-cols-2">
+          {startCards.map((cta) => (
+            <article key={cta.href} className="rounded-xl border border-line border-t-4 border-t-navy bg-paper-card p-5 shadow-card">
+              <h3 className="font-serif text-xl font-semibold">
+                <Link className="hover:text-navy" href={cta.href}>
+                  {cta.title}
+                </Link>
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-ink-muted">{cta.body}</p>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section>
@@ -238,6 +312,35 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section>
+        <h2 className="font-serif text-2xl font-semibold">How elections work</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-muted">
+          Practical guides already published on the country hubs. Each one describes official pages. They do not
+          predict a winner.
+        </p>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+          {explainers.map((card) => (
+            <li key={card.slug}>
+              <Link className="font-medium text-navy hover:underline" href={card.href}>
+                {card.title}
+              </Link>
+            </li>
+          ))}
+          {LEARN_EXTRA.slice(0, 2).map((item) => (
+            <li key={item.href}>
+              <Link className="font-medium text-navy hover:underline" href={item.href}>
+                {item.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-sm">
+          <Link className="font-medium text-navy hover:underline" href="/learn/">
+            All explainers
+          </Link>
+        </p>
       </section>
 
       <section className="rounded-xl border border-line bg-paper-card p-5">

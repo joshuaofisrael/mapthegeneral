@@ -1,5 +1,6 @@
 import Link from "@/components/AnchorLink";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { Byline } from "@/components/Byline";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { SITE } from "@/data/site";
@@ -21,7 +22,8 @@ export default function AboutPage() {
         title={SITE.name}
         lede="An unofficial, independent site for live election results worldwide, with guides to each election it covers. Figures are copied from official sources, with the time they were read."
       />
-      <div className="prose-legal">
+      <Byline />
+      <div className="prose-legal mt-6">
         <h2>What this site is</h2>
         <p>
           {SITE.name} publishes live election results worldwide and sourced guides to each election it covers.
@@ -81,6 +83,20 @@ export default function AboutPage() {
           Advertising partners have no role in editorial decisions. This independently operated site is
           published from the United States; the operator is identified in our <Link href="/imprint/">legal notice</Link>.
         </p>
+        <h2>Who runs this site</h2>
+        <p>
+          Who operates this site is stated on the <Link href="/imprint/">legal notice</Link>. Questions, corrections,
+          and business inquiries go through the <Link href="/contact/">contact form</Link>. Our standards are on the{" "}
+          <Link href="/editorial-policy/">editorial and corrections policy</Link> and{" "}
+          <Link href="/image-policy/">image policy</Link> pages. The country source hubs are listed on the{" "}
+          <Link href="/sources/">sources and methodology</Link> page.
+        </p>
+        <h2>How the site is funded</h2>
+        <p>
+          Display advertising, when shown, is described on the <Link href="/advertising/">advertising disclosure</Link>.
+          We take no money or advertising from candidates, campaigns, parties, or political committees. Ads do not
+          affect what we cover or how we describe it. The site does not sell political advertising or endorsements.
+        </p>
         <h2>What this site is not</h2>
         <ul>
           <li>Not an official election website and not affiliated with any government or party</li>
@@ -100,7 +116,8 @@ export default function AboutPage() {
         </p>
         <p>
           Read the <Link href="/disclaimer/">disclaimer</Link>, <Link href="/privacy/">privacy policy</Link>,{" "}
-          <Link href="/terms/">terms of use</Link>, <Link href="/copyright/">copyright and corrections</Link>,
+          <Link href="/terms/">terms of use</Link>, <Link href="/copyright/">copyright and corrections</Link>,{" "}
+          <Link href="/editorial-policy/">editorial policy</Link>, <Link href="/sources/">sources</Link>,
           and <Link href="/advertising/">advertising disclosure</Link>.
         </p>
       </div>

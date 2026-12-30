@@ -1,4 +1,5 @@
 import Link from "@/components/AnchorLink";
+import { EDITORIAL_BYLINE } from "@/data/editorial/model";
 import { reportErrorHref } from "@/data/site";
 import { INFORMATIONAL_NOTE } from "@/lib/legal-footer";
 
@@ -32,6 +33,11 @@ export function ContentTrust({
           {copy.after}
         </p>
         <p className="mt-1">
+          By the{" "}
+          <Link className="font-medium text-navy underline underline-offset-2" href="/about/#editorial-methods">
+            {EDITORIAL_BYLINE}
+          </Link>
+          {" · "}
           <Link className="font-medium text-navy underline underline-offset-2" href={reportErrorHref(pagePath)}>
             {copy.report}
           </Link>
@@ -54,6 +60,11 @@ export function ContentTrust({
         .
       </p>
       <p className="mt-1">
+        By the{" "}
+        <Link className="font-medium text-navy underline underline-offset-2" href="/about/#editorial-methods">
+          {EDITORIAL_BYLINE}
+        </Link>
+        {" · "}
         <Link className="font-medium text-navy underline underline-offset-2" href={reportErrorHref(pagePath)}>
           Report an error
         </Link>

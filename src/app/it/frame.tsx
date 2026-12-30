@@ -3,6 +3,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ContentTrust } from "@/components/ContentTrust";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
+import { CrossLinks } from "@/components/CrossLinks";
 import { SourceList } from "@/components/SourceList";
 import { SITE } from "@/data/site";
 import type { ItLang, SourceRef } from "@/data/italy/types";
@@ -63,6 +64,9 @@ export function ItalyFrame({
       <PageHeader eyebrow={eyebrow} title={title} lede={lede} />
       <ContentTrust updated={SITE.lastUpdated} pagePath={path} officeHref={officeHref} officeLabel={officeLabel} />
       <div className="mt-8 space-y-8">{children}</div>
+      <div className="mt-8">
+        <CrossLinks />
+      </div>
       <SourceList sources={sources} heading={copy.sourcesHeading} />
     </article>
   );

@@ -3,6 +3,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ContentTrust } from "@/components/ContentTrust";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
+import { CrossLinks } from "@/components/CrossLinks";
 import { SourceList } from "@/components/SourceList";
 import { SITE } from "@/data/site";
 import { RouteHero } from "@/components/CountryHero";
@@ -54,6 +55,9 @@ export function ChFrame({
         copy={trustCopy(lang)}
       />
       <div className="mt-8 space-y-8">{children}</div>
+      <div className="mt-8">
+        <CrossLinks />
+      </div>
       <SourceList sources={sources} heading={copy.sourcesHeading} />
     </article>
   );

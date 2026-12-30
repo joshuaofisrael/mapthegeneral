@@ -7,6 +7,7 @@ import { ContentTrust } from "@/components/ContentTrust";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { IlResultsCard } from "@/components/IlResultsLinks";
+import { CrossLinks } from "@/components/CrossLinks";
 import { SourceList } from "@/components/SourceList";
 import { countryGuide } from "@/data/guides/copy";
 import { countryAccent } from "@/data/heroes";
@@ -61,6 +62,9 @@ function Frame({
         officeLabel={hub.officeLabel}
       />
       <div className="mt-8 space-y-8">{children}</div>
+      <div className="mt-8">
+        <CrossLinks />
+      </div>
       <SourceList sources={hub.sources} heading="Sources" />
     </article>
   );
