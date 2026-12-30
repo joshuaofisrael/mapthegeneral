@@ -35,6 +35,40 @@ body {
   border-top-style: solid;
 }
 
+.home-hero-visual {
+  position: relative;
+  min-height: 14rem;
+  overflow: hidden;
+}
+
+.home-hero-visual figure,
+.home-hero-visual picture {
+  display: block;
+  height: 100%;
+}
+
+.home-hero-visual img {
+  height: 100%;
+  min-height: 14rem;
+  object-fit: cover;
+  aspect-ratio: auto;
+}
+
+.home-hero-visual figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(20, 50, 81, 0.82);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@media (min-width: 1024px) {
+  .home-hero-visual {
+    min-height: 100%;
+  }
+}
+
 .prose-legal h3 {
   @apply mt-6 mb-2 font-serif text-xl font-semibold text-ink;
 }
@@ -213,7 +247,7 @@ body {
   box-shadow: 0 1px 2px rgba(20, 36, 56, 0.06), 0 8px 24px rgba(20, 36, 56, 0.05);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .countries-panel {
     inset-inline-start: auto;
     inset-inline-end: 0;

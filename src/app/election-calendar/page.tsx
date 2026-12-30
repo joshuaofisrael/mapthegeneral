@@ -1,6 +1,8 @@
 import Link from "@/components/AnchorLink";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
+import { Byline } from "@/components/Byline";
+import { CrossLinks } from "@/components/CrossLinks";
 import { PageHeader } from "@/components/PageHeader";
 import { ELECTION_WINDOWS, type Citation } from "@/data/election-law";
 import { SITE, absoluteUrl } from "@/data/site";
@@ -138,6 +140,10 @@ export default function ElectionCalendarPage() {
         title="Election calendar: upcoming elections worldwide"
         lede="Every upcoming election this site covers, in date order, with the official source for each polling day and links to the guide and results. Unofficial; confirm dates with the election authority."
       />
+      <Byline className="mt-0" />
+      <div className="mb-8">
+        <CrossLinks omitHref="/election-calendar/" />
+      </div>
 
       {months.map((month) => (
         <section key={month.key} id={`m-${month.key}`} className="mt-10">

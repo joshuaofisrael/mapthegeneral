@@ -9,7 +9,12 @@
 - [Election results live worldwide](https://mapthegeneral.com/results/)
 - [Election calendar: upcoming elections worldwide](https://mapthegeneral.com/election-calendar/)
 - [Search](https://mapthegeneral.com/search/)
+- [Country hubs](https://mapthegeneral.com/countries/)
+- [Election explainers](https://mapthegeneral.com/learn/)
+- [Sources and methodology](https://mapthegeneral.com/sources/)
 - [About](https://mapthegeneral.com/about/)
+- [Editorial and corrections policy](https://mapthegeneral.com/editorial-policy/)
+- [Image policy](https://mapthegeneral.com/image-policy/)
 - [Disclaimer](https://mapthegeneral.com/disclaimer/)
 - [Privacy](https://mapthegeneral.com/privacy/)
 - [Terms of Use](https://mapthegeneral.com/terms/)
@@ -49990,6 +49995,7 @@
 - [Wahlen](https://mapthegeneral.com/ch/de/elections/)
 - [Nationalratswahlen vom 24. Oktober 2027](https://mapthegeneral.com/ch/de/elections/nationalrat-2027/)
 - [Volksabstimmung, 29. November 2026](https://mapthegeneral.com/ch/de/elections/volksabstimmung-2026-11-29/)
+- [Volksabstimmung, 28. Februar 2027](https://mapthegeneral.com/ch/de/elections/volksabstimmung-2027-02-28/)
 - [Parteien](https://mapthegeneral.com/ch/de/parties/)
 - [Kandidaturen](https://mapthegeneral.com/ch/de/candidates/)
 - [Ergebnisse](https://mapthegeneral.com/ch/de/results/)
@@ -52415,6 +52421,7 @@
 - [Élections](https://mapthegeneral.com/ch/fr/elections/)
 - [Élection du Conseil national du 24 octobre 2027](https://mapthegeneral.com/ch/fr/elections/nationalrat-2027/)
 - [Votation populaire, 29 novembre 2026](https://mapthegeneral.com/ch/fr/elections/volksabstimmung-2026-11-29/)
+- [Votation populaire, 28 février 2027](https://mapthegeneral.com/ch/fr/elections/volksabstimmung-2027-02-28/)
 - [Partis](https://mapthegeneral.com/ch/fr/parties/)
 - [Candidatures](https://mapthegeneral.com/ch/fr/candidates/)
 - [Résultats](https://mapthegeneral.com/ch/fr/results/)
@@ -54840,6 +54847,7 @@
 - [Elezioni](https://mapthegeneral.com/ch/it/elections/)
 - [Elezione del Consiglio nazionale del 24 ottobre 2027](https://mapthegeneral.com/ch/it/elections/nationalrat-2027/)
 - [Votazione popolare, 29 novembre 2026](https://mapthegeneral.com/ch/it/elections/volksabstimmung-2026-11-29/)
+- [Votazione popolare, 28 febbraio 2027](https://mapthegeneral.com/ch/it/elections/volksabstimmung-2027-02-28/)
 - [Partiti](https://mapthegeneral.com/ch/it/parties/)
 - [Candidature](https://mapthegeneral.com/ch/it/candidates/)
 - [Risultati](https://mapthegeneral.com/ch/it/results/)
@@ -57265,6 +57273,7 @@
 - [Elections](https://mapthegeneral.com/ch/en/elections/)
 - [National Council election of 24 October 2027](https://mapthegeneral.com/ch/en/elections/nationalrat-2027/)
 - [Federal popular vote, 29 November 2026](https://mapthegeneral.com/ch/en/elections/volksabstimmung-2026-11-29/)
+- [Federal popular vote, 28 February 2027](https://mapthegeneral.com/ch/en/elections/volksabstimmung-2027-02-28/)
 - [Parties](https://mapthegeneral.com/ch/en/parties/)
 - [Candidates](https://mapthegeneral.com/ch/en/candidates/)
 - [Results](https://mapthegeneral.com/ch/en/results/)
@@ -59735,6 +59744,12 @@
 - [地方公職人員選舉，2026年11月28日](https://mapthegeneral.com/tw/zh/elections/difang-gongzhi-2026/)
 - [Taiwan questions](https://mapthegeneral.com/tw/en/faq/)
 - [Taiwan sources](https://mapthegeneral.com/tw/en/sources/)
+- [Kyrgyzstan](https://mapthegeneral.com/kg/)
+- [Kyrgyzstan](https://mapthegeneral.com/kg/en/)
+- [Elections in Kyrgyzstan](https://mapthegeneral.com/kg/en/elections/)
+- [Presidential election, 27 January 2027](https://mapthegeneral.com/kg/en/elections/presidential-2027/)
+- [Kyrgyzstan questions](https://mapthegeneral.com/kg/en/faq/)
+- [Kyrgyzstan sources](https://mapthegeneral.com/kg/en/sources/)
 - [New Zealand](https://mapthegeneral.com/nz/)
 - [New Zealand](https://mapthegeneral.com/nz/en/)
 - [New Zealand general election, 7 November 2026](https://mapthegeneral.com/nz/en/elections/general-election/)
@@ -59786,6 +59801,8 @@ Ireland (https://mapthegeneral.com/ie/): National hub in English. Seanad Éirean
 Israel (https://mapthegeneral.com/il/): National hub. Election to the 26th Knesset in Israel on Tuesday 27 October 2026: 120 seats, 3.25 percent threshold. Results come from the Central Elections Committee. No municipality pages.
 
 Italy (https://mapthegeneral.com/it/): Camera dei deputati and Senato della Repubblica. The chambers were elected on Sunday, 25 September 2022 (decreto del Presidente della Repubblica 21 luglio 2022, n. 97). No later calling decree for the next general election was read, so this release does not print that polling day. National page, 20 regions, 110 ISTAT supra-municipal units, and the constituencies in legislative decree 177/2020, in Italian and English. This chunk adds 1,889 municipalities: every flagged capoluogo, all of Lombardia, and part of Lazio. No central 2027 local-election list was read.
+
+Kyrgyzstan (https://mapthegeneral.com/kg/): National hub in English. Jogorku Kenesh resolution No. 715-VIII of 24 September 2026 calls the regular presidential election for Wednesday 27 January 2027. No polling hours, no candidate names and no count.
 
 Mexico (https://mapthegeneral.com/mx/): Federal midterm on Sunday, 6 June 2027: 500 seats in the Cámara de Diputados, and local elections in the 32 entidades federativas, including 17 gubernaturas on the INE page. This release has the national page, the 32 entidades, the 300 federal single-member districts, the five plurinominal constituencies, and the 2,478 INEGI catalog rows (municipios and the 16 alcaldías of Ciudad de México), in Spanish and English. Sitting municipal presidents are not named.
 

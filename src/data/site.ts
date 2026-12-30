@@ -40,6 +40,9 @@ export const LEGAL_NAV = [
   { href: "/disclaimer/", label: "Disclaimer" },
   { href: "/privacy/", label: "Privacy" },
   { href: "/copyright/", label: "Copyright" },
+  { href: "/editorial-policy/", label: "Editorial policy" },
+  { href: "/image-policy/", label: "Image policy" },
+  { href: "/sources/", label: "Sources" },
   { href: "/advertising/", label: "Advertising" },
   { href: "/imprint/", label: "Legal notice" },
   { href: "/about/", label: "About" },
@@ -47,11 +50,19 @@ export const LEGAL_NAV = [
   { href: "/about/#editorial-methods", label: "Editorial & corrections" },
 ] as const;
 
+/** Header and footer trust links, matching the sister-site pattern. */
+export const TRUST_NAV = [
+  { href: "/contact/", label: "Contact" },
+  { href: "/privacy/", label: "Privacy" },
+  { href: "/terms/", label: "Terms" },
+  { href: "/disclaimer/", label: "Disclaimer" },
+] as const;
+
 export const PRIMARY_NAV = [
-  { href: "/results/", label: "Election results" },
-  { href: "/results/#calendar", label: "Next elections" },
-  { href: "/es/en/results/", label: "Spain results live" },
   { href: "/search/", label: "Search" },
+  { href: "/election-calendar/", label: "Calendar" },
+  { href: "/results/", label: "Results" },
+  { href: "/learn/", label: "Learn" },
   { href: "/about/", label: "About" },
 ] as const;
 

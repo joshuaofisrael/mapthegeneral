@@ -1,6 +1,8 @@
 import Link from "@/components/AnchorLink";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
+import { Byline } from "@/components/Byline";
+import { CrossLinks } from "@/components/CrossLinks";
 import { PageHeader } from "@/components/PageHeader";
 import { SITE, absoluteUrl } from "@/data/site";
 import { STAGE_BADGE, formatPollingDay, recentElections, upcomingElections, type HubElection } from "@/data/results-hub";
@@ -104,6 +106,10 @@ export default function ResultsHubPage() {
         title="World election results map: live counts and the next elections"
         lede="Every election this site covers, newest first, with the stage of its count, the official source, and a calendar of upcoming polling days. Unofficial; no winner is called here."
       />
+      <Byline className="mt-0" />
+      <div className="mb-8">
+        <CrossLinks omitHref="/results/" />
+      </div>
 
       <section id="latest">
         <h2 className="font-serif text-2xl font-semibold">Latest results</h2>

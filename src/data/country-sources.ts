@@ -1,0 +1,23 @@
+/** English sources pages already published for each covered country. */
+export const COUNTRY_SOURCE_HUBS = [
+  { name: "Australia", href: "/au/en/sources/", office: "Australian Electoral Commission" },
+  { name: "Brazil", href: "/br/en/sources/", office: "Tribunal Superior Eleitoral" },
+  { name: "Canada", href: "/ca/en/sources/", office: "Elections Canada" },
+  { name: "Estonia", href: "/ee/en/", office: "National Electoral Service" },
+  { name: "Finland", href: "/fi/en/", office: "Ministry of Justice" },
+  { name: "Ireland", href: "/ie/en/sources/", office: "Electoral Commission" },
+  { name: "Israel", href: "/il/en/sources/", office: "Central Elections Committee" },
+  { name: "Italy", href: "/it/en/sources/", office: "Dipartimento per gli Affari Interni e Territoriali" },
+  { name: "Kyrgyzstan", href: "/kg/en/sources/", office: "Central Commission for Elections and Referendums" },
+  { name: "Mexico", href: "/mx/en/sources/", office: "Instituto Nacional Electoral" },
+  { name: "Netherlands", href: "/nl/en/", office: "Kiesraad" },
+  { name: "New Zealand", href: "/nz/en/", office: "Electoral Commission" },
+  { name: "Norway", href: "/no/en/sources/", office: "Valgdirektoratet" },
+  { name: "Poland", href: "/pl/en/", office: "Państwowa Komisja Wyborcza" },
+  { name: "Serbia", href: "/rs/en/sources/", office: "Republic Electoral Commission" },
+  { name: "Spain", href: "/es/en/sources/", office: "Junta Electoral Central" },
+  { name: "Sweden", href: "/se/en/sources/", office: "Valmyndigheten" },
+  { name: "Switzerland", href: "/ch/en/sources/", office: "Federal Chancellery" },
+  { name: "Taiwan", href: "/tw/en/sources/", office: "Central Election Commission" },
+  { name: "United Kingdom", href: "/gb/en/sources/", office: "The Electoral Commission" },
+] as const;
