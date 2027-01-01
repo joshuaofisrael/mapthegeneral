@@ -95,6 +95,7 @@
     link.rel = "noopener noreferrer";
     link.textContent = label;
     var holder = node("p", null, "margin:8px 0 0");
+    holder.appendChild(document.createTextNode(section.getAttribute("data-source-prefix") || "Source: "));
     holder.appendChild(link);
     return holder;
   }
@@ -201,6 +202,7 @@
       link.rel = "noopener noreferrer";
       link.textContent = label;
       var holder = node("p", null, "margin:0 0 8px;font-size:0.92rem");
+      holder.appendChild(document.createTextNode(section.getAttribute("data-source-prefix") || "Source: "));
       holder.appendChild(link);
       gate.appendChild(holder);
     }

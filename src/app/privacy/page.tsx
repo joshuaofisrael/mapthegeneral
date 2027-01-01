@@ -27,7 +27,7 @@ export default function PrivacyPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Privacy", path: "/privacy" }])} />
       <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Privacy" }]} />
       <PageHeader
-        eyebrow="Last updated 21 November 2026"
+        eyebrow="Last updated 1 January 2027"
         title="Privacy Policy"
         lede={`How ${SITE.legalName} handles information on ${SITE.name}.`}
       />
@@ -37,10 +37,11 @@ export default function PrivacyPage() {
           The site is operated by {SITE.legalName}, a {SITE.entityType}. Business address:{" "}
           {SITE.location}. {SITE.name} is a static informational website. It has no user accounts, no
           comments, and no payments. It offers an optional email sign-up for election results, described under Election results email updates. Its contact form is processed by FormSubmit.
-          It may show advertisements through Ezoic. Ezoic and its partners, including Google, may use
-          cookies for those ads, as described under Advertising. Visit counts use cookieless Cloudflare Web
+          Display advertising through Ezoic is currently held: Ezoic scripts are not loaded on pages
+          until a Google-certified consent management platform is configured for the EEA, UK and
+          Switzerland. Seller lines in ads.txt stay. Visit counts use cookieless Cloudflare Web
           Analytics. Google Analytics 4 loads only after you accept analytics cookies, as described
-          under Google Analytics.
+          under Google Analytics. A Global Privacy Control (GPC) signal is treated as Reject for analytics.
         </p>
         <h2 id="election-updates">Election results email updates</h2>
         <p>
@@ -70,12 +71,12 @@ export default function PrivacyPage() {
           <li>Messages you choose to send us by email or through the contact form (delivered by FormSubmit).</li>
           <li>Visit counts: the site uses Cloudflare Web Analytics, which is cookieless and counts page views without setting cookies or using local storage.</li>
           <li>Analytics, only if you click Accept: Google Analytics cookies and usage data, as described below.</li>
-          <li>Advertising: Ezoic loads its ad and analytics scripts on every page, and its partners, including Google, may set cookies when ads are served. See Advertising below.</li>
+          <li>Advertising: Ezoic ad and analytics scripts are withheld by a reversible legal hold until certified consent is configured. See Advertising below. ads.txt seller lines remain.</li>
         </ul>
         <h2>What we do not collect</h2>
         <ul>
           <li>We do not set our own cookies. The analytics choice is kept in this browser’s local storage and is not a tracking cookie. Google Analytics cookies are set only if you click Accept.</li>
-          <li>We do not use social-media pixels, or any advertising network other than Ezoic. Google Analytics is not loaded unless you click Accept.</li>
+          <li>We do not use social-media pixels. Ezoic scripts are not loaded while the advertising hold is active. Google Analytics is not loaded unless you click Accept.</li>
           <li>We do not collect national identity numbers, voter numbers, or ballot images.</li>
           <li>We do not sell personal information.</li>
         </ul>
@@ -205,10 +206,11 @@ export default function PrivacyPage() {
           regions without the certified advertising message being configured and published.
         </p>
         <p>
-          {SITE.name} also loads scripts from Ezoic Inc. (ezojs.com, ezoicanalytics.com) on every page.
-          Ezoic may use cookies and similar technologies to serve, measure and improve ads. Ezoic’s
-          own consent pop-up is not loaded by this site. Ezoic must use the certified advertising
-          consent signal before serving ads in regions requiring consent. Ezoic’s privacy policy is at{" "}
+          {SITE.name} may use Ezoic Inc. (ezojs.com, ezoicanalytics.com) for display ads after the
+          legal hold is released. While the hold is active, those scripts are not inserted into pages.
+          Ezoic’s own consent pop-up is not loaded by this site. Personalised ads in the EEA, UK and
+          Switzerland require a Google-certified CMP, which is listed as unresolved for the owner.
+          Ezoic’s privacy policy is at{" "}
           <a href="https://www.ezoic.com/privacy-policy/" rel="noopener noreferrer">
             https://www.ezoic.com/privacy-policy/
           </a>

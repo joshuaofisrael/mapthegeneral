@@ -87,13 +87,16 @@ export function ResultsTemplate({
           <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-navy">{t.source}</dt>
           <dd className="mt-1">
             <a className="text-navy underline" href={data.source.url} rel="noopener noreferrer">
+              {lang === "es" ? "Fuente: " : "Source: "}
               {data.source.label}
             </a>
           </dd>
         </div>
         <div>
           <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-navy">{t.read}</dt>
-          <dd className="mt-1 text-ink">{data.readAt ? when(data.readAt, lang, timeZone) : "—"}</dd>
+          <dd className="mt-1 text-ink" data-results-read-at={data.readAt ?? ""}>
+            {data.readAt ? when(data.readAt, lang, timeZone) : "—"}
+          </dd>
         </div>
       </dl>
 

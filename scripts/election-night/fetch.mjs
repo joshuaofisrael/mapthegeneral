@@ -7,6 +7,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { FEEDS, feedById, hostAllowed } from "./feeds.mjs";
 import { publishFile } from "../publish-gate.mjs";
+import { automationAllowed, allowCacheBusterQuery, officialSourceById } from "../official-results/registry.mjs";
 
 export const OPENS = {
   "nz-2026-11-07": "2026-11-07T19:00:00+13:00",
@@ -78,6 +79,13 @@ export function acceptOfficial(id, data) {
 }
 
 async function readOfficial(feed, now) {
+  if (!automationAllowed(feed.id)) {
+    const row = officialSourceById(feed.id);
+    console.log(
+      `${feed.id}: automation=manual (${row?.robotsNotes?.slice(0, 120) ?? "see official-results-sources.json"}); no fetch`,
+    );
+    return null;
+  }
   const override = (process.env.NIGHT_RESULTS_URL ?? "").trim();
   const url = override || feed.officialUrl;
   let parsed;
@@ -90,7 +98,11 @@ async function readOfficial(feed, now) {
     console.warn(`refused ${url}`);
     return null;
   }
-  const res = await fetch(`${url}${url.includes("?") ? "&" : "?"}t=${now.getTime()}`, {
+  // Only append a cache-buster when the source's robots rules allow query strings.
+  const fetchUrl = allowCacheBusterQuery(feed.id)
+    ? `${url}${url.includes("?") ? "&" : "?"}t=${now.getTime()}`
+    : url;
+  const res = await fetch(fetchUrl, {
     signal: AbortSignal.timeout(45_000),
     headers: {
       "user-agent": "mapthegeneral.com results page (+https://mapthegeneral.com/)",

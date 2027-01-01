@@ -10,6 +10,21 @@ function esc(value: string): string {
     .replace(/"/g, "&quot;");
 }
 
+const SOURCE_PREFIX: Record<string, string> = {
+  en: "Source: ",
+  es: "Fuente: ",
+  it: "Fonte: ",
+  pl: "Źródło: ",
+  de: "Quelle: ",
+  fr: "Source : ",
+  he: "מקור: ",
+  zh: "来源：",
+  et: "Allikas: ",
+  nl: "Bron: ",
+  fi: "Lähde: ",
+  sv: "Källa: ",
+};
+
 function attrs(id: string, lang: string, copy: NightCopy): string {
   const night = nightById(id);
   if (!night) return "";
@@ -24,6 +39,7 @@ function attrs(id: string, lang: string, copy: NightCopy): string {
     ["data-raw", rawFeedUrl(id)],
     ["data-snapshot", snapshotPath(id)],
     ["data-source-href", night.sourceHref],
+    ["data-source-prefix", SOURCE_PREFIX[lang] ?? "Source: "],
     ["data-source-label", copy.sourceLabel],
     ["data-countdown", copy.countdown],
     ["data-countdown-note", copy.countdownNote],

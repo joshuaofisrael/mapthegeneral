@@ -2,7 +2,8 @@
   "election": "il-2026-knesset",
   "readOn": "2026-10-27",
   "majority": 61,
-  "note": "Seat counts are copied from the cited pages. A party is listed only when that page states a number for it. Each sample sums to 120. Zeros are parties the same page says do not enter the Knesset.",
+  "ingestion": "manual",
+  "note": "Seat numbers only, entered manually as attributed facts (for example “Channel 12 exit poll”) in this site’s own table. Broadcaster sites are not scraped. A party is listed only when a named exit poll states a number for it. Each sample sums to 120. Zeros are parties the same exit poll says do not enter the Knesset. Source links are attribution, not a scrape target.",
   "parties": [
     { "id": "מחל", "he": "הליכוד", "en": "Likud" },
     { "id": "דרך", "he": "ישר!", "en": "Yashar!" },

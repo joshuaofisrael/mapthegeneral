@@ -6,13 +6,24 @@ const POLL_BAN = WINDOW.rules.find((rule) => rule.kind === "poll-ban")!;
 
 /**
  * Spain, general election of 29 November 2026. No count exists yet.
- * Add rows only from the Ministerio del Interior results service, with the
- * read time, after WINDOW.trackerOpensAt.
+ * Add rows only from the Ministerio del Interior results service (Infoelectoral
+ * / resultados.interior.gob.es), with the read time, after WINDOW.trackerOpensAt.
+ *
+ * LEGAL_HOLD.MEDIA_ES_RESULTS: do not copy RTVE/El País graphics, article text,
+ * or other media packaging. RTVE’s aviso legal reserves reproduction,
+ * modification, and public communication of website content and requires prior
+ * written authorization (clause cited in src/data/legal-holds.ts and
+ * LEGAL_GATE_REPORT.md) — an explicit reuse prohibition for RTVE site material.
+ * Public seat/vote facts may later come from Ministerio del Interior /
+ * Infoelectoral under Ley 37/2007 reuse (cite source + update date).
  */
 export const ES_2026_RESULTS: ElectionResults = {
   id: WINDOW.id,
   stage: "awaiting",
-  source: { label: WINDOW.officialResults.label, url: WINDOW.officialResults.url },
+  source: {
+    label: "Ministerio del Interior, Infoelectoral official results",
+    url: WINDOW.officialResults.url,
+  },
   rowLabel: "Party",
   rows: [],
   seatsTotal: 350,

@@ -86,3 +86,6 @@ next-env.d.ts
 
 # Generated publisher-policy audit
 .publisher-audit/
+
+# Local legal-gate test outputs (summarized in LEGAL_GATE_REPORT.md)
+/legal-gate-artifacts/
