@@ -45,9 +45,9 @@ IndexNow key file: `public/a7c3e91b4d2f4086b5e0c1a9d8f74632.txt`. After a deploy
 
 ## Sponsorship slot
 
-The homepage and each country hub show one slot directly under the top house-ad banner. It is labelled “Your ad here” in the page language. English pages, including a country hub’s English switch, use the English lines. The button links to `/advertise/` (Spanish hubs link to `/advertise/es/`). The Israel results embed does not show the slot. The box has a reserved `min-height`, so the banner does not move the page when the type loads or the line wraps.
+The homepage and each country hub can show one slot directly under the top house-ad banner when `SPONSOR_SLOT_ENABLED` is true in `src/data/sponsorship.ts`. It is labelled “Your ad here” in the page language. English pages, including a country hub’s English switch, use the English lines. The button is “Request a quote” and links to `/advertise/` (Spanish hubs link to `/advertise/es/`). The Israel results embed does not show the slot. The box has a reserved `min-height`, so the banner does not move the page when the type loads or the line wraps.
 
-The current offer is the Israel election-night window, 27–30 Oct 2026, through 23:59 Israel time. The offer is in the static HTML and stays visible by default. A page script hides the slot after 30 Oct 2026 at 23:59 Asia/Jerusalem, so it comes down without a rebuild. A sold banner uses the same cutoff.
+The current offer is the Israel election-night window, 27–30 Oct 2026, through 23:59 Israel time. The guide price is from $1,000, quoted on request. No payment is taken on the site; accepted quotes are invoiced manually. The offer is in the static HTML and stays visible by default. A page script hides the slot after 30 Oct 2026 at 23:59 Asia/Jerusalem, so it comes down without a rebuild. A sold banner uses the same cutoff.
 
 To mark the slot sold, change the single value `SOLD_SPONSOR` in `src/data/sponsorship.ts` and rebuild:
 
@@ -60,7 +60,7 @@ export const SOLD_SPONSOR: { name: string; href: string } | null = {
 
 Leave it `null` while the slot is for sale. A name and `href` replace the offer with a localized “Sponsored by <name>” banner. That link uses `rel="sponsored noopener"`. No other file needs an edit.
 
-Terms and the $1,000 checkout are on `/advertise/` and `/advertise/es/`.
+Terms and the FormSubmit quote form are on `/advertise/` and `/advertise/es/`. The shared quote page is `/quote/` (thank-you at `/quote/thanks/`).
 
 ## Spain in this release
 

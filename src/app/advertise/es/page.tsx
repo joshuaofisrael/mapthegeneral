@@ -4,7 +4,7 @@ import { SITE, absoluteUrl } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 
 const description =
-  "Banner exclusivo en la portada y los portales de país, noche electoral de Israel, 27–30 oct 2026, $1,000. Solo negocios no políticos.";
+  "Banner exclusivo Israel 27–30 oct 2026 en portada y portales. Desde $1,000, presupuesto bajo solicitud. Solo negocios no políticos.";
 
 const base = pageMetadata({
   title: "Anunciar",

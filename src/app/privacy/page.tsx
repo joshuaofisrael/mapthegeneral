@@ -27,7 +27,7 @@ export default function PrivacyPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Privacy", path: "/privacy" }])} />
       <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Privacy" }]} />
       <PageHeader
-        eyebrow="Last updated 21 November 2026"
+        eyebrow="Last updated 1 January 2027"
         title="Privacy Policy"
         lede={`How ${SITE.legalName} handles information on ${SITE.name}.`}
       />
@@ -36,7 +36,7 @@ export default function PrivacyPage() {
           This policy explains what information is involved when you visit {SITE.name} ({SITE.url}).
           The site is operated by {SITE.legalName}, a {SITE.entityType}. Business address:{" "}
           {SITE.location}. {SITE.name} is a static informational website. It has no user accounts, no
-          comments, and no payments. It offers an optional email sign-up for election results, described under Election results email updates. Its contact form is processed by FormSubmit.
+          comments, and no payments on this site. Sponsorship and other paid work are quote requests only: the visitor submits details, and we reply by email with a price and handle payment manually by invoice. It offers an optional email sign-up for election results, described under Election results email updates. Its contact form and quote-request form are processed by FormSubmit.
           It may show advertisements through Ezoic. Ezoic and its partners, including Google, may use
           cookies for those ads, as described under Advertising. Visit counts use cookieless Cloudflare Web
           Analytics. Google Analytics 4 loads only after you accept analytics cookies, as described
@@ -67,7 +67,7 @@ export default function PrivacyPage() {
             host receives that address in the ordinary request log. We do not receive a separate copy.
           </li>
           <li>Hosting: GitHub Pages keeps security logs, including IP addresses, under GitHub’s own policy.</li>
-          <li>Messages you choose to send us by email or through the contact form (delivered by FormSubmit).</li>
+          <li>Messages you choose to send us by email, through the contact form, or through the quote-request form (delivered by FormSubmit).</li>
           <li>Visit counts: the site uses Cloudflare Web Analytics, which is cookieless and counts page views without setting cookies or using local storage.</li>
           <li>Analytics, only if you click Accept: Google Analytics cookies and usage data, as described below.</li>
           <li>Advertising: Ezoic loads its ad and analytics scripts on every page, and its partners, including Google, may set cookies when ads are served. See Advertising below.</li>
@@ -94,11 +94,12 @@ export default function PrivacyPage() {
         </p>
         <h2>Messages you send us</h2>
         <p>
-          If you write through the <Link href="/contact/">contact page</Link>, we receive whatever you
-          include so we can reply. Please do not send identity documents or ballot photos. The form
-          is delivered by FormSubmit, described below. A message that reaches us by email is delivered
-          through Google, which processes it under its own terms. The site does not publish a personal
-          email address.
+          If you write through the <Link href="/contact/">contact page</Link> or the{" "}
+          <Link href="/quote/">quote request</Link> form, we receive whatever you include so we can
+          reply. Please do not send identity documents or ballot photos. Those forms are delivered by
+          FormSubmit, described below. A message that reaches us by email is delivered through Google,
+          which processes it under its own terms. The site does not publish a personal email address.
+          The site does not take payment cards or run an online checkout.
         </p>
         <h2 id="contact-form">Contact form (FormSubmit)</h2>
         <p>
@@ -112,9 +113,22 @@ export default function PrivacyPage() {
           send only to reply or keep an ordinary business record, and we never add you to a mailing
           list. The form is how you reach us. The site does not publish a personal email address.
         </p>
+        <h2 id="quote-form">Quote request form (FormSubmit)</h2>
+        <p>
+          The form on the <Link href="/quote/">quote page</Link> and on{" "}
+          <Link href="/advertise/">advertise</Link> is also processed by{" "}
+          <a href={FORMSUBMIT_URL} rel="noopener noreferrer">FormSubmit</a>. When you submit it, your
+          name, email address, what you want, notes, and the required quote-request acknowledgement
+          are sent to FormSubmit, which delivers them to {SITE.legalName}. A submission is a request
+          for a price quote only. No payment is taken on this site. If you accept an emailed quote,
+          payment is arranged manually by invoice off this site. FormSubmit’s{" "}
+          <a href={FORMSUBMIT_PRIVACY} rel="noopener noreferrer">privacy policy</a> applies to the
+          delivery of that message. We use what you send only to reply with a quote or keep an
+          ordinary business record, and we never add you to a mailing list from that form alone.
+        </p>
         <h2>Retention</h2>
         <p>
-          We keep emails and contact form messages for as long as needed to respond and for ordinary business records. Google
+          We keep emails, contact form messages, and quote-request messages for as long as needed to respond and for ordinary business records. Google
           keeps Google Analytics data under the retention setting in our Google Analytics account (no longer than 14
           months for user-level data). GitHub keeps its security logs under its own practices.
         </p>
@@ -532,7 +546,7 @@ export default function PrivacyPage() {
           is our legitimate interest in answering that message and in publishing a free information
           site, and your decision to write to us. For Google Analytics, the legal basis is your consent,
           which you give by clicking Accept and can withdraw through the cookie-choices control in the
-          footer. Hosting logs are processed by GitHub, and contact form messages by FormSubmit. Google
+          footer. Hosting logs are processed by GitHub, and contact and quote-request form messages by FormSubmit. Google
           processes analytics data when you have accepted it. You may ask
           to access, correct, or delete personal information we hold, or object to its use, through the{" "}
           <Link href="/contact/">contact page</Link>. You may complain to a supervisory authority, including the Agencia Española de Protección de

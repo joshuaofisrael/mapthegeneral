@@ -49,6 +49,14 @@ export default function AdvertisingPage() {
           candidate, a campaign, a party, a coalition, or a political committee for an ad, a label, or
           a placement. It does not accept campaign contributions. {SITE.officialNotUs}
         </p>
+        <h2>Non-political sponsorship quotes</h2>
+        <p>
+          Non-political sponsorship or “advertise with us” placements, when offered, are quote
+          requests only. Use <Link href="/advertise/">Advertise</Link> or the{" "}
+          <Link href="/quote/">quote form</Link>. No payment is taken on this site; a guide price may
+          be shown as “from $X” or “quoted on request,” and accepted quotes are invoiced manually off
+          this site.
+        </p>
         <h2>No endorsements</h2>
         <p>
           {SITE.name} does not endorse any candidate, party, coalition, or list. Names and party

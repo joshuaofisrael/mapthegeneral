@@ -18,7 +18,7 @@ export default function TermsPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Terms", path: "/terms" }])} />
       <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Terms" }]} />
       <PageHeader
-        eyebrow="Last updated 23 October 2026"
+        eyebrow="Last updated 1 January 2027"
         title="Terms of Use"
         lede={`By using ${SITE.name}, you agree to these terms. If you do not agree, do not use the site.`}
       />
@@ -50,6 +50,16 @@ export default function TermsPage() {
           {SITE.name} does not solicit campaign contributions. We do not accept money or advertising
           from candidates, campaigns, parties, or political committees. See the{" "}
           <Link href="/advertising/">advertising disclosure</Link>.
+        </p>
+        <h2>Quotes and invoices</h2>
+        <p>
+          {SITE.name} does not take payment on this website. There is no tip jar, card form, or online
+          checkout. Sponsorship, advertise-with-us placements, and other paid work are handled as quote
+          requests: you submit details through the <Link href="/quote/">quote form</Link> (also linked
+          from <Link href="/advertise/">Advertise</Link>), we reply by email with a quoted price, and
+          if you accept, payment is arranged manually by invoice off this site. Any dollar figure shown
+          on the site is a guide (“from $X” or “quoted on request”), not a fixed buy-now price and not a
+          completed purchase.
         </p>
         <h2>Accuracy and timeliness</h2>
         <p>

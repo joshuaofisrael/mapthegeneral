@@ -64,8 +64,10 @@ const STATIC_EN: IndexEntry[] = [
   { path: "/imprint/", lang: "en-only", title: "Legal notice", kind: "legal", text: "legal notice publisher election law" },
   { path: "/copyright/", lang: "en-only", title: "Copyright and corrections", kind: "legal", text: "copyright DMCA corrections content use" },
   { path: "/advertising/", lang: "en-only", title: "Advertising", kind: "legal", text: "advertising ezoic affiliate disclosure no endorsement" },
-  { path: "/advertise/", lang: "en", title: "Advertise", kind: "page", text: "sponsor banner Israel election night 27-30 Oct 2026 exclusive non-political 1000" },
-  { path: "/advertise/es/", lang: "es", title: "Anunciar", kind: "page", text: "patrocinio banner noche electoral Israel 27-30 oct 2026 exclusivo no político" },
+  { path: "/advertise/", lang: "en", title: "Advertise", kind: "page", text: "sponsor banner Israel election night 27-30 Oct 2026 exclusive non-political quote request from 1000" },
+  { path: "/advertise/es/", lang: "es", title: "Anunciar", kind: "page", text: "patrocinio banner noche electoral Israel 27-30 oct 2026 exclusivo no político presupuesto" },
+  { path: "/quote/", lang: "en-only", title: "Request a quote", kind: "page", text: "quote request sponsorship advertise no payment on site" },
+  { path: "/quote/thanks/", lang: "en-only", title: "Quote request sent", kind: "page", text: "quote thank you email reply" },
   { path: "/es/", lang: "en-only", title: "Spain", kind: "country", text: "España Spain elecciones generales" },
 ];
 

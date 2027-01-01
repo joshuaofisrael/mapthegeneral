@@ -14,8 +14,6 @@
  */
 import { HOUSE_AD_LANGS, type HouseAdLang, isEmbedRoute, languageFromRoute } from "@/lib/house-ad";
 
-export const SPONSOR_CHECKOUT_URL = "https://buy.stripe.com/6oU14o3w45856FF7Mcb3r1W";
-
 /** Last minute the offer stays up, as an Israel-time wall clock. */
 export const SPONSOR_OFFER_UNTIL = "2026-10-30T23:59";
 export const SPONSOR_OFFER_TZ = "Asia/Jerusalem";
@@ -28,8 +26,8 @@ export type SoldSponsor = {
 export const SOLD_SPONSOR: SoldSponsor | null = null;
 
 export const SPONSOR_EN_PITCH =
-  "Your ad here: exclusive sponsor during Israel election night results + 3 days, 27–30 Oct 2026, $1,000.";
-export const SPONSOR_EN_CTA = "Book this slot";
+  "Your ad here: exclusive sponsor during Israel election night results + 3 days, 27–30 Oct 2026, from $1,000 (quoted on request).";
+export const SPONSOR_EN_CTA = "Request a quote";
 export const SPONSOR_EN_LABEL = "Your ad here";
 
 type SlotCopy = {
@@ -49,85 +47,85 @@ const COPY: Record<HouseAdLang, SlotCopy> = {
   es: {
     label: "Su anuncio aquí",
     pitch:
-      "Su anuncio aquí: patrocinador exclusivo durante los resultados de la noche electoral de Israel y los 3 días siguientes, 27–30 oct 2026, $1,000.",
-    cta: "Reservar este espacio",
+      "Su anuncio aquí: patrocinador exclusivo durante los resultados de la noche electoral de Israel y los 3 días siguientes, 27–30 oct 2026, desde $1,000 (presupuesto bajo solicitud).",
+    cta: "Solicitar presupuesto",
     sold: (name) => `Patrocinado por ${name}`,
   },
   fr: {
     label: "Votre pub ici",
     pitch:
-      "Votre pub ici : sponsor exclusif pendant les résultats de la nuit électorale en Israël et les 3 jours suivants, 27–30 oct. 2026, 1 000 $.",
-    cta: "Réserver cet espace",
+      "Votre pub ici : sponsor exclusif pendant les résultats de la nuit électorale en Israël et les 3 jours suivants, 27–30 oct. 2026, à partir de 1 000 $ (devis sur demande).",
+    cta: "Demander un devis",
     sold: (name) => `Sponsorisé par ${name}`,
   },
   de: {
     label: "Ihre Anzeige hier",
     pitch:
-      "Ihre Anzeige hier: exklusiver Sponsor während der Ergebnisse der Wahlnacht in Israel und der folgenden 3 Tage, 27.–30. Okt. 2026, 1.000 $.",
-    cta: "Diesen Platz buchen",
+      "Ihre Anzeige hier: exklusiver Sponsor während der Ergebnisse der Wahlnacht in Israel und der folgenden 3 Tage, 27.–30. Okt. 2026, ab 1.000 $ (Angebot auf Anfrage).",
+    cta: "Angebot anfordern",
     sold: (name) => `Gesponsert von ${name}`,
   },
   it: {
     label: "Il tuo annuncio qui",
     pitch:
-      "Il tuo annuncio qui: sponsor esclusivo durante i risultati della notte elettorale in Israele e i 3 giorni successivi, 27–30 ott 2026, $1.000.",
-    cta: "Prenota questo spazio",
+      "Il tuo annuncio qui: sponsor esclusivo durante i risultati della notte elettorale in Israele e i 3 giorni successivi, 27–30 ott 2026, da $1.000 (preventivo su richiesta).",
+    cta: "Richiedi un preventivo",
     sold: (name) => `Sponsorizzato da ${name}`,
   },
   pl: {
     label: "Twoja reklama tutaj",
     pitch:
-      "Twoja reklama tutaj: wyłączny sponsor podczas wyników nocy wyborczej w Izraelu i kolejnych 3 dni, 27–30 paź 2026, 1000 USD.",
-    cta: "Zarezerwuj to miejsce",
+      "Twoja reklama tutaj: wyłączny sponsor podczas wyników nocy wyborczej w Izraelu i kolejnych 3 dni, 27–30 paź 2026, od 1000 USD (wycena na życzenie).",
+    cta: "Poproś o wycenę",
     sold: (name) => `Sponsorowane przez ${name}`,
   },
   pt: {
     label: "O seu anúncio aqui",
     pitch:
-      "O seu anúncio aqui: patrocinador exclusivo durante os resultados da noite eleitoral em Israel e nos 3 dias seguintes, 27–30 out 2026, $1.000.",
-    cta: "Reservar este espaço",
+      "O seu anúncio aqui: patrocinador exclusivo durante os resultados da noite eleitoral em Israel e nos 3 dias seguintes, 27–30 out 2026, a partir de $1.000 (orçamento sob consulta).",
+    cta: "Pedir orçamento",
     sold: (name) => `Patrocinado por ${name}`,
   },
   he: {
     label: "המודעה שלכם כאן",
     pitch:
-      "המודעה שלכם כאן: חסות בלעדית לתוצאות ליל הבחירות בישראל ולשלושת הימים שאחריהן, 27–30 באוק׳ 2026, $1,000.",
-    cta: "הזמינו את המקום",
+      "המודעה שלכם כאן: חסות בלעדית לתוצאות ליל הבחירות בישראל ולשלושת הימים שאחריהן, 27–30 באוק׳ 2026, החל מ־$1,000 (הצעת מחיר לפי בקשה).",
+    cta: "בקשת הצעת מחיר",
     sold: (name) => `ממומן על ידי ${name}`,
   },
   sr: {
     label: "Vaš oglas ovde",
     pitch:
-      "Vaš oglas ovde: ekskluzivni sponzor tokom rezultata izborne noći u Izraelu i naredna 3 dana, 27–30. okt 2026, $1.000.",
-    cta: "Rezervišite ovo mesto",
+      "Vaš oglas ovde: ekskluzivni sponzor tokom rezultata izborne noći u Izraelu i naredna 3 dana, 27–30. okt 2026, od $1.000 (ponuda na zahtev).",
+    cta: "Zatražite ponudu",
     sold: (name) => `Sponzorisano od strane ${name}`,
   },
   bg: {
     label: "Вашата реклама тук",
     pitch:
-      "Вашата реклама тук: ексклузивен спонсор по време на резултатите от изборната нощ в Израел и следващите 3 дни, 27–30 окт 2026, $1,000.",
-    cta: "Запазете това място",
+      "Вашата реклама тук: ексклузивен спонсор по време на резултатите от изборната нощ в Израел и следващите 3 дни, 27–30 окт 2026, от $1,000 (оферта при запитване).",
+    cta: "Заявете оферта",
     sold: (name) => `Спонсорирано от ${name}`,
   },
   et: {
     label: "Teie reklaam siin",
     pitch:
-      "Teie reklaam siin: eksklusiivne sponsor Iisraeli valimisöö tulemuste ajal ja järgmise 3 päeva jooksul, 27–30 okt 2026, $1,000.",
-    cta: "Broneerige see koht",
+      "Teie reklaam siin: eksklusiivne sponsor Iisraeli valimisöö tulemuste ajal ja järgmise 3 päeva jooksul, 27–30 okt 2026, alates $1,000 (hinnapakkumine soovi korral).",
+    cta: "Küsi hinnapakkumist",
     sold: (name) => `Sponsoreerib ${name}`,
   },
   nl: {
     label: "Uw advertentie hier",
     pitch:
-      "Uw advertentie hier: exclusieve sponsor tijdens de verkiezingsnacht in Israël en de 3 dagen erna, 27–30 okt 2026, $1,000.",
-    cta: "Reserveer deze plek",
+      "Uw advertentie hier: exclusieve sponsor tijdens de verkiezingsnacht in Israël en de 3 dagen erna, 27–30 okt 2026, vanaf $1,000 (offerte op aanvraag).",
+    cta: "Vraag een offerte",
     sold: (name) => `Gesponsord door ${name}`,
   },
   fi: {
     label: "Mainoksenne tässä",
     pitch:
-      "Mainoksenne tässä: yksinoikeudellinen sponsori Israelin vaaliyön tulosten aikana ja seuraavien 3 päivän ajan, 27–30 loka 2026, $1,000.",
-    cta: "Varaa tämä paikka",
+      "Mainoksenne tässä: yksinoikeudellinen sponsori Israelin vaaliyön tulosten aikana ja seuraavien 3 päivän ajan, 27–30 loka 2026, alkaen $1,000 (tarjous pyynnöstä).",
+    cta: "Pyydä tarjous",
     sold: (name) => `Sponsoroitu: ${name}`,
   },
 };
@@ -328,14 +326,14 @@ function validSold(sold: SoldSponsor | null): string | null {
 
 export function selfCheckSponsorship(): string[] {
   const problems: string[] = [];
-  if (SPONSOR_CHECKOUT_URL !== "https://buy.stripe.com/6oU14o3w45856FF7Mcb3r1W") {
-    problems.push("checkout URL drifted");
-  }
-  if (SPONSOR_CHECKOUT_URL.includes("6oU9AUc2AfMJfcbeaAb3r1V")) problems.push("old checkout remains");
   if (COPY.en.pitch !== SPONSOR_EN_PITCH) problems.push("English pitch drifted");
   if (COPY.en.cta !== SPONSOR_EN_CTA) problems.push("English button drifted");
   if (COPY.en.label !== SPONSOR_EN_LABEL) problems.push("English label drifted");
   if (COPY.en.sold("Example") !== "Sponsored by Example") problems.push("English sold line drifted");
+  if (!COPY.en.pitch.includes("from $1,000") || !COPY.en.pitch.includes("quoted on request")) {
+    problems.push("English pitch must stay a guide quote, not a fixed buy-now price");
+  }
+  if (COPY.en.cta !== "Request a quote") problems.push("English CTA must request a quote");
   if (!SPONSOR_SLOT_CSS.includes("background: #ecfdf5")) problems.push("missing emerald tint");
   if (!SPONSOR_SLOT_CSS.includes("border: 2px solid #047857")) problems.push("missing emerald outline");
   if (!SPONSOR_SLOT_CSS.includes("min-height: 9.5rem") || !SPONSOR_SLOT_CSS.includes("min-height: 5.25rem")) {
@@ -388,15 +386,21 @@ export function selfCheckSponsorship(): string[] {
     }
     if (!sold.includes('data-sponsor-slot="sold"')) problems.push(`${lang}: sold marker missing`);
     if (!sold.includes(escapeHtml(copy.sold(sample.name)))) problems.push(`${lang}: sold label drifted`);
-    if (sold.includes("sponsor-slot-btn") || sold.includes("Book this slot")) problems.push(`${lang}: sold slot still sells`);
+    if (sold.includes("sponsor-slot-btn") || sold.includes("Request a quote") || sold.includes("Book this slot")) {
+      problems.push(`${lang}: sold slot still sells`);
+    }
     if ((sold.match(/<a\b/g) ?? []).length !== 1) problems.push(`${lang}: sold banner is not one link`);
     const inner = sold.replace(/^<a\b[^>]*>/, "").replace(/<\/a>$/, "");
     if (inner.includes("<a")) problems.push(`${lang}: nested anchor`);
+    if (/buy\.stripe\.com|js\.stripe\.com/i.test(open) || /buy\.stripe\.com|js\.stripe\.com/i.test(sold)) {
+      problems.push(`${lang}: Stripe checkout must not appear in the slot`);
+    }
   }
 
   const surfaces = ["/", "/es/", "/es/en/", "/es/es/", "/au/en/", "/ca/fr/", "/il/he/"];
   for (const route of surfaces) {
-    if (!isSponsorSurface(route)) problems.push(`${route} should show the slot`);
+    if (SPONSOR_SLOT_ENABLED && !isSponsorSurface(route)) problems.push(`${route} should show the slot`);
+    if (!SPONSOR_SLOT_ENABLED && isSponsorSurface(route)) problems.push(`${route} should stay off while the slot is disabled`);
   }
   const hidden = [
     "/il/embed/",
@@ -413,14 +417,18 @@ export function selfCheckSponsorship(): string[] {
     if (sponsorSlotHtml(route) !== "") problems.push(`${route} rendered a slot`);
   }
   const homeSlot = sponsorSlotHtml("/", "en");
-  if (!homeSlot.startsWith(renderSponsorSlot("en", SOLD_SPONSOR)) || !homeSlot.includes("data-sponsor-deadline")) {
-    problems.push("homepage renderer");
+  if (SPONSOR_SLOT_ENABLED) {
+    if (!homeSlot.startsWith(renderSponsorSlot("en", SOLD_SPONSOR)) || !homeSlot.includes("data-sponsor-deadline")) {
+      problems.push("homepage renderer");
+    }
+    if (/data-sponsor-slot="open"[^>]*hidden/.test(homeSlot)) problems.push("static offer is hidden");
+    if (languageFromRoute("/es/en/") !== "en" || sponsorSlotHtml("/es/en/").includes("Su anuncio")) {
+      problems.push("English switch lost its English copy");
+    }
+    if (!sponsorSlotHtml("/es/es/").includes("Su anuncio aquí")) problems.push("Spanish hub lost its Spanish copy");
+  } else if (homeSlot !== "") {
+    problems.push("homepage rendered a slot while the slot is disabled");
   }
-  if (homeSlot.includes("6oU9AUc2AfMJfcbeaAb3r1V")) problems.push("old checkout remains in the slot");
-  if (/data-sponsor-slot="open"[^>]*hidden/.test(homeSlot)) problems.push("static offer is hidden");
-  if (languageFromRoute("/es/en/") !== "en" || sponsorSlotHtml("/es/en/").includes("Su anuncio")) {
-    problems.push("English switch lost its English copy");
-  }
-  if (!sponsorSlotHtml("/es/es/").includes("Su anuncio aquí")) problems.push("Spanish hub lost its Spanish copy");
+  if (/buy\.stripe\.com|js\.stripe\.com/i.test(homeSlot)) problems.push("homepage slot still has Stripe checkout");
   return problems.filter((line) => line !== "");
 }
