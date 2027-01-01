@@ -4,7 +4,7 @@ import { SITE, absoluteUrl } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 
 const description =
-  "Exclusive homepage and country-hub banner for Israel election night, 27–30 Oct 2026, $1,000. Non-political businesses only.";
+  "Request a quote for an exclusive homepage and country-hub banner. Guide from $1,000; quoted on request. No payment on this site.";
 
 const base = pageMetadata({
   title: "Advertise",

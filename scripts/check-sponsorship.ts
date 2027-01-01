@@ -1,15 +1,20 @@
 /**
- * Fails the build when the sponsorship slot is missing, duplicated, on the
- * wrong page, or below the main heading. The Israel results embed stays empty.
+ * Fails the build when advertise quote copy drifts, Stripe payment links return,
+ * or (when the open offer is enabled) the sponsorship slot is missing/duplicated.
  */
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { htmlHead, isRedirectStub } from "../src/lib/adsense";
 import { isEmbedRoute, languageFromRoute, routeFromHtmlFile } from "../src/lib/house-ad";
 import {
-  SPONSOR_CHECKOUT_URL,
+  CONTACT_FORM_ACTION,
+} from "../src/data/contact";
+import {
   SPONSOR_OFFER_UNTIL,
+  SPONSOR_QUOTE_PATH,
+  SPONSOR_QUOTE_WANT,
   SPONSOR_SLOT_CSS,
+  SPONSOR_SLOT_ENABLED,
   SOLD_SPONSOR,
   isSponsorSurface,
   selfCheckSponsorship,
@@ -93,56 +98,75 @@ function page(rel: string): string {
 if (existsSync(OUT)) {
   const en = page("advertise/index.html");
   const es = page("advertise/es/index.html");
+  const thanks = page("advertise/thanks/index.html");
   const enTerms = [
-    "One exclusive banner across the site during Israel election night results + 3 days, 27–30 Oct 2026, through 30 Oct 23:59 Israel time.",
-    "Non-political businesses only: no candidates, parties, campaigns or issue advocacy in any country.",
-    "Ads are reviewed and labelled 'Sponsored'.",
-    "A full refund if not approved.",
-    "No traffic guarantees.",
-    "Pay $1,000",
-    SPONSOR_CHECKOUT_URL,
+    "Request a quote",
+    "Guide price from $1,000; final price is quoted on request.",
+    "No payment is taken on this site. If the placement is a fit, we reply by email with a price quote and invoice.",
+    "This is a quote request, not a purchase. No payment is taken on this site.",
+    CONTACT_FORM_ACTION,
+    `${SPONSOR_QUOTE_WANT}`,
+    'name="_subject"',
+    "Map the General quote request",
+    'name="_template"',
+    'value="table"',
+    'name="_honey"',
+    "/advertise/thanks",
   ];
   for (const phrase of enTerms) {
     if (!en.includes(phrase)) errors.push(`advertise: missing “${phrase}”`);
   }
   const esTerms = [
-    "Un banner exclusivo en el conjunto del sitio durante los resultados de la noche electoral de Israel y los 3 días siguientes, del 27 al 30 de octubre de 2026, hasta las 23:59 hora de Israel.",
-    "Solo negocios no políticos: ni candidaturas, ni partidos, ni campañas, ni defensa de causas, en ningún país.",
-    "Los anuncios se revisan y se etiquetan como «Patrocinado».",
-    "Reembolso completo si no se aprueba.",
-    "Sin garantías de tráfico.",
-    "Pagar $1,000",
-    SPONSOR_CHECKOUT_URL,
+    "Solicitar una cotización",
+    "Precio orientativo desde $1,000; el precio final se cotiza a solicitud.",
+    "En este sitio no se cobra ningún pago. Si el espacio encaja, respondemos por correo con una cotización y una factura.",
+    "This is a quote request, not a purchase. No payment is taken on this site.",
+    CONTACT_FORM_ACTION,
+    "/advertise/thanks",
   ];
   for (const phrase of esTerms) {
     if (!es.includes(phrase)) errors.push(`advertise/es: missing “${phrase}”`);
+  }
+  if (!thanks.includes("reply by email with a price quote")) {
+    errors.push("advertise/thanks: missing quote follow-up wording");
+  }
+  const banned = [/buy\.stripe\.com/i, /js\.stripe\.com/i, /\bstripe\b/i, /Pay \$1,000/, /Pagar \$1,000/];
+  for (const [name, html] of [
+    ["homepage", page("index.html")],
+    ["advertise", en],
+    ["advertise/es", es],
+    ["advertise/thanks", thanks],
+  ] as const) {
+    for (const pattern of banned) {
+      if (pattern.test(html)) errors.push(`${name} still has ${pattern}`);
+    }
   }
   const visible = (html: string) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ");
   if (/joshua/i.test(visible(en)) || /\bllc\b/i.test(visible(en))) errors.push("advertise page names the owner");
   if (/joshua/i.test(visible(es)) || /\bllc\b/i.test(visible(es))) errors.push("Spanish advertise page names the owner");
   if (!/<html\b[^>]*\blang="es"/i.test(es)) errors.push("Spanish advertise page is not lang=es");
   const home = page("index.html");
-  if (!home.includes('data-sponsor-slot="open"') && !home.includes('data-sponsor-slot="sold"')) {
-    errors.push("homepage is missing the sponsorship slot");
-  }
-  if (!home.includes('data-sponsor-deadline=""') || !home.includes(SPONSOR_OFFER_UNTIL)) {
-    errors.push("homepage is missing the Israel-time deadline script");
-  }
-  if (/data-sponsor-slot="open"[^>]*\bhidden\b/.test(home)) errors.push("homepage ships the offer hidden");
-  const oldCheckout = "6oU9AUc2AfMJfcbeaAb3r1V";
-  for (const [name, html] of [
-    ["homepage", home],
-    ["advertise", en],
-    ["advertise/es", es],
-  ] as const) {
-    if (html.includes(oldCheckout)) errors.push(`${name} still has the old checkout`);
-    if (!html.includes(SPONSOR_CHECKOUT_URL) && name !== "homepage") errors.push(`${name} lost the checkout URL`);
+  if (SPONSOR_SLOT_ENABLED) {
+    if (!home.includes('data-sponsor-slot="open"') && !home.includes('data-sponsor-slot="sold"')) {
+      errors.push("homepage is missing the sponsorship slot");
+    }
+    if (!home.includes('data-sponsor-deadline=""') || !home.includes(SPONSOR_OFFER_UNTIL)) {
+      errors.push("homepage is missing the Israel-time deadline script");
+    }
+    if (/data-sponsor-slot="open"[^>]*\bhidden\b/.test(home)) errors.push("homepage ships the offer hidden");
+  } else if (home.includes("data-sponsor-slot=")) {
+    errors.push("homepage still has a retired sponsorship slot");
   }
   const embed = page("il/embed/index.html");
   if (embed.includes("data-sponsor-slot")) errors.push("Israel embed has the sponsorship slot");
 }
 
-if (surfaces < 10) errors.push(`only ${surfaces} sponsor surfaces; expected the homepage and country hubs`);
+if (SPONSOR_SLOT_ENABLED && surfaces < 10) {
+  errors.push(`only ${surfaces} sponsor surfaces; expected the homepage and country hubs`);
+}
+if (!SPONSOR_SLOT_ENABLED && surfaces !== 0) {
+  errors.push(`retired offer still stamped ${surfaces} surfaces`);
+}
 
 if (errors.length) {
   console.error(`sponsor-slot: ${errors.length} problem(s)`);
@@ -151,4 +175,6 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`sponsor-slot: ${surfaces} surfaces, ${plain} other documents. checkout ${SPONSOR_CHECKOUT_URL}`);
+console.log(
+  `sponsor-slot: ${surfaces} surfaces, ${plain} other documents. quote ${SPONSOR_QUOTE_PATH} (enabled=${SPONSOR_SLOT_ENABLED})`,
+);
