@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "election": "ie-2026-seanad",
+  "stage": "preliminary",
+  "sourceUpdated": "2026-11-06T18:30:00+00:00",
+  "results": [
+    { "name": "Example Candidate", "votes": 42, "share": 55.2 },
+    { "name": "Other Candidate", "votes": 34, "share": 44.8 }
+  ]
+}

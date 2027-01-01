@@ -30,7 +30,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "Where can I find NZ election results live?",
-    "The official source is the Electoral Commission's results service, electionresults.govt.nz. This page copies preliminary figures from a named source (currently RNZ's results page, which carries Electoral Commission data), with the time they were read, and labels them unofficial.",
+    "The official source is the Electoral Commission's results service, electionresults.govt.nz. This page shows preliminary figures entered manually from Electoral Commission official results, with the time they were read, and labels them unofficial. Automation stays off while that host blocks automated fetches.",
   ],
   [
     "What are NZ election results 2026?",
@@ -38,7 +38,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "Does this page show exit polls, projections, or a forecast?",
-    "No. This page does not publish a poll, an exit poll, a projection, or a forecast for the New Zealand election. It shows only counted results from the Electoral Commission, as published by the Commission or a named outlet carrying its data, each with a source and the time it was read.",
+    "No. This page does not publish a poll, an exit poll, a projection, or a forecast for the New Zealand election. It shows only counted results from the Electoral Commission official results service, each with a source and the time it was read.",
   ],
 ];
 
@@ -117,11 +117,15 @@ export default function NzResultsPage() {
           <section>
             <h2>Party vote, {manual.stage || "preliminary"} count (unofficial copy)</h2>
             <p>
-              Read from <a href={manual.sourceUrl} rel="noopener">{manual.sourceLabel || "electionresults.govt.nz"}</a> at {manual.readAt} New Zealand
-              time{manual.votingPlacesCounted ? `, with ${manual.votingPlacesCounted} of voting places reported (not ${manual.votingPlacesCounted} of votes)` : ""}. Preliminary
-              figures exclude special votes and will change. Seat columns are the source’s own numbers (Electoral Commission
-              data as published by the source); electorate seats are current leads, not confirmed wins. This site does not
-              calculate seats.
+              Source:{" "}
+              <a href={manual.sourceUrl} rel="noopener">{manual.sourceLabel || "Electoral Commission official results"}</a>
+              {" · "}
+              {manual.readAt} New Zealand time
+              {manual.votingPlacesCounted
+                ? `, with ${manual.votingPlacesCounted} of voting places reported (not ${manual.votingPlacesCounted} of votes)`
+                : ""}
+              . Preliminary figures exclude special votes and will change. Seat columns are Electoral Commission numbers
+              entered manually; electorate seats are current leads, not confirmed wins. This site does not calculate seats.
             </p>
             <table>
               <thead>

@@ -2,6 +2,8 @@
  * Official-results hosts the election-night fetcher may read.
  * Paths are /il-live/<id>/results.json on the existing il-live worker prefix.
  * Israel stays on scripts/il-live and is not in this list.
+ * Automation vs manual is decided in src/data/official-results-sources.json
+ * (terms + robots check); fetch.mjs skips pulls marked manual.
  */
 export const RAW_REPO = "https://raw.githubusercontent.com/joshuaofisrael/mapthegeneral/il-live-data";
 

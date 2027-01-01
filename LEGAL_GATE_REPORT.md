@@ -10,6 +10,27 @@ This report does **not** claim zero risk or legal compliance.
 2. **Take down only clearly owned/protected material** — copied images/graphics, word-for-word article text, distinctive written analysis, or data under terms that explicitly prohibit reuse (**cite the clause**).
 3. **Corrections and takedown requests** — `/copyright/#takedown` states that disputed content is reviewed and removed promptly via the contact form.
 4. **Ezoic / consent** — unchanged from the original gate (scripts held; Consent Mode + banner keep).
+5. **Official results only** — ingest from official electoral bodies; check terms/robots before automation; exit-poll seats stay manual attributed facts (never scraped).
+
+## Official results sources — automated vs manual (checked 1 Jan 2027)
+
+Registry: `src/data/official-results-sources.json`. Fetcher skips `automation=manual`. UI line: `Source: <official body> official results` + link + timestamp.
+
+| id | Official body | Mode | Why |
+|----|---------------|------|-----|
+| `il-2026-knesset` | Central Elections Committee | **Automated** (CSV) + manual fallback | Official `expc.csv` on `*.bechirot.gov.il`; robots 404/TLS here with no Disallow of `/files/expc.csv`. Live CSV often WAF-blocked outside Israel → hand copy from Committee (`MANUAL.md`). |
+| `es-2026-generales` | Ministerio del Interior, Infoelectoral | **Automated** (JSON file only) | robots `Allow: /`; Content-Signal `use=reference`, `ai-train=no`. Ley 37/2007 public-sector reuse. HTML/media packaging still held (`MEDIA_ES_RESULTS`). |
+| `au-vic-2026` | Victorian Electoral Commission | **Automated** (JSON file only) | robots Disallow is CMS paths; `/results` not disallowed. No HTML scrape. |
+| `ch-2026-11-29` | Federal Statistical Office | **Automated** (JSON file only) | robots empty Disallow. |
+| `fi-2027-04-18` | Ministry of Justice (vaalit.fi) | **Automated** (JSON file only) | robots.txt 404 (no crawl ban found). |
+| `nz-2026-11-07` | Electoral Commission | **Manual** | robots/host HTTP 403; prior 403 on results host. |
+| `ie-2026-seanad` | Houses of the Oireachtas | **Manual** | robots `Disallow: /*?` (cache-buster queries forbidden); no stable official JSON URL. |
+| `it-2026-chieti` | Ministero dell’Interno (Eligendo) | **Manual** | robots.txt returned HTML; no JSON URL configured. |
+| `pl-2026-senat-20` | Państwowa Komisja Wyborcza | **Manual** | robots.txt returned HTML; no JSON URL configured. |
+| `tw-2026-local` | Central Election Commission | **Manual** | robots.txt HTTP 403. |
+| `ee-2027-03-07` | National Electoral Service | **Manual** | Drupal robots Disallow set; no robots-safe JSON URL listed. |
+| `nl-2027-03-17` | Kiesraad | **Manual** | robots fetch failed SSL verification here. |
+| IL exit polls | Broadcasters (seat facts only) | **Manual** | Entered/restated seat numbers with “Channel 12 exit poll”-style attribution; **not scraped**. |
 
 ### Stays up (this revision)
 
@@ -54,7 +75,8 @@ Automated HTTPS fetches to `https://mapthegeneral.com/*` returned Cloudflare man
 |--------|-----------|----------------|----------|------------------|----------|--------------|--------------------------------|
 | mapthegeneral.com | `/es/en/results/`, `/es/es/results/` | P0 rights: RTVE/El País owned packaging vs Interior facts | P0 | Repo has **no** RTVE/El País results datasets, maps, or image assets. `es-2026-generales.ts` awaiting Interior. RTVE aviso legal (fetched 2027-01-01) requires prior written authorization for site content reuse. El País aviso-legal URL HTTP 403 here. | Keep `LEGAL_HOLD.MEDIA_ES_RESULTS=true` citing RTVE clause; allowlist + `check-spain-results-rights.ts`; Interior-only publish path | `spain-results-rights: OK` | Counsel: Interior citation wording before first live count. |
 | mapthegeneral.com | Spain map/image assets | Copied RTVE/El País maps or photos | P0 | Heroes/OG are first-party AI (`asset-rights.json`); no third-party Spain election maps found | no finding for copied media maps/images | license-manifest | Monitor live-only assets when CF access available. |
-| mapthegeneral.com | `/il/en/results/`, `/il/he/results/` | Exit-poll seat facts previously over-held | P0 → revised | Seat numbers are public facts; JSON attributes Kan/Ch12/Ch13 via source URLs | **Un-hold:** `LEGAL_HOLD.IL_EXIT_POLLS=false`; restore own table/chart; labels like “Channel 12 exit poll” + links; no graphics/article text | election-law check with restored UI | Monitor takedown requests via `/copyright/#takedown`. |
+| mapthegeneral.com | `/il/en/results/`, `/il/he/results/` | Exit-poll seat facts previously over-held | P0 → revised | Seat numbers are public facts; JSON attributes Kan/Ch12/Ch13 via source URLs | **Un-hold:** `LEGAL_HOLD.IL_EXIT_POLLS=false`; restore own table/chart; labels like “Channel 12 exit poll” + links; **manual entry only** (`ingestion: manual`); no scrape/graphics/article text | election-law + official-adapters | Monitor takedown requests via `/copyright/#takedown`. |
+| mapthegeneral.com | results feeds | Must use official bodies; terms/robots before automation | P0 | See official-results table above | Registry + fetcher gate; attribution `Source: … official results` + timestamp; NZ source re-pointed to Electoral Commission (RNZ path dropped) | `test:official-adapters` PASS | Re-check robots when enabling a currently-manual host. |
 | mapthegeneral.com | `/copyright/#takedown` | Need clear corrections/takedown contact | P1 | Contact form existed; heading was not explicit | Added **Corrections and takedown requests** (`#takedown`); prompt review/removal; facts-vs-owned framing | legal-pages check | none for this sprint |
 | mapthegeneral.com | sitewide HTML head | Ezoic scripts before consent; no CMP | P0 (EEA/ePrivacy) | Prior every-page script stamp | Keep `LEGAL_HOLD.EZOIC=true`; ads.txt kept; privacy/advertising updated | consent-test: no Ezoic requests | Joshua: certified CMP before releasing Ezoic |
 | mapthegeneral.com | `/consent.js` | GPC / query strip / withdraw label | P0/P1 | Prior gaps | GPC denied; `page_location` strip; “Cookie settings”; gtag after Accept only | consent-test PASS (local) | Live retest after CF access; hydration #418 — see #263 |
@@ -72,7 +94,8 @@ Automated HTTPS fetches to `https://mapthegeneral.com/*` returned Cloudflare man
 | Consent | `node scripts/test-consent.mjs` against local `out/` | PASS — no gtag/Ezoic before consent or after reject/GPC; gtag after Accept; Ezoic withheld. Live CF-blocked. |
 | Accessibility | `node scripts/test-a11y.mjs` (axe-core: `/`, `/es/en/results/`, `/privacy/`) | no serious/critical finding |
 | Legal pages | `node scripts/check-legal-pages.mjs` | no finding; `/copyright/` includes Corrections and takedown requests |
-| License manifest | `license-manifest.csv` | updated for IL facts release + RTVE clause cite |
+| License manifest | `license-manifest.csv` | updated for IL facts release + RTVE clause cite + official-sources registry |
+| Official adapters | `npm run test:official-adapters` | PASS — CEC CSV sample + k25 fixture; ES/IE schema-1 sample payloads; automation flags |
 
 ## Unresolved (owners)
 

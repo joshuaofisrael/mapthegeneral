@@ -1,7 +1,7 @@
 /** data-il-exit-polls — television sample copy below stays inside this marker.
- * Seat numbers are public facts shown in this site’s own table/chart layout with
- * broadcaster attribution and a source link. Broadcaster graphics and article
- * prose are not reproduced. */
+ * Seat numbers are public facts entered manually (or restated) in this site’s
+ * own table/chart with broadcaster attribution and a source link. Broadcaster
+ * sites are not scraped; graphics and article prose are not reproduced. */
 import { IL_TRACKER_OPENS_AT, type IlLang } from "@/data/il-results";
 import data from "@/data/il-2026-exit-polls.json";
 

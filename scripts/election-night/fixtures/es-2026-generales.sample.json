@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "election": "es-2026-generales",
+  "stage": "preliminary",
+  "sourceUpdated": "2026-11-29T22:15:00+01:00",
+  "results": [
+    { "name": "Example List A", "votes": 4200000, "share": 32.1 },
+    { "name": "Example List B", "votes": 3900000, "share": 29.8 },
+    { "name": "Example List C", "votes": 1800000, "share": 13.7 }
+  ]
+}

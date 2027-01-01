@@ -21,7 +21,7 @@ export const ES_2026_RESULTS: ElectionResults = {
   id: WINDOW.id,
   stage: "awaiting",
   source: {
-    label: "Ministerio del Interior, Infoelectoral (official results)",
+    label: "Ministerio del Interior, Infoelectoral official results",
     url: WINDOW.officialResults.url,
   },
   rowLabel: "Party",

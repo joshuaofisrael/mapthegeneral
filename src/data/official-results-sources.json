@@ -1,0 +1,164 @@
+{
+  "checkedAt": "2027-01-01",
+  "policy": "Results figures come only from the named official electoral body. Automated pulls run only when terms and robots allow them and a machine-readable official file/feed is configured. Exit-poll seat numbers are manual attributed facts, never scraped from broadcaster sites.",
+  "sources": [
+    {
+      "id": "il-2026-knesset",
+      "body": "Central Elections Committee",
+      "attribution": "Central Elections Committee official results",
+      "resultsUrl": "https://votes.bechirot.gov.il/",
+      "fetchUrls": [
+        "https://media26.bechirot.gov.il/files/expc.csv",
+        "https://media.bechirot.gov.il/files/expc.csv"
+      ],
+      "hosts": ["bechirot.gov.il"],
+      "automation": "automated",
+      "cacheBusterQuery": true,
+      "robotsCheckedAt": "2027-01-01",
+      "robotsNotes": "bechirot.gov.il / media*.bechirot.gov.il robots.txt returned 404 or TLS errors from this environment; no Disallow of /files/expc.csv found. Live CSV often WAF-blocked outside Israel — fallback is manual entry from the Committee (scripts/il-live/MANUAL.md).",
+      "termsUrl": "https://www.gov.il/en/departments/central-elections-committee",
+      "termsNotes": "Official public results CSV / results site; site copies Committee figures only.",
+      "adapter": "scripts/il-live"
+    },
+    {
+      "id": "es-2026-generales",
+      "body": "Ministerio del Interior, Infoelectoral",
+      "attribution": "Ministerio del Interior, Infoelectoral official results",
+      "resultsUrl": "https://www.infoelectoral.interior.gob.es/",
+      "hosts": ["infoelectoral.interior.gob.es", "resultados.interior.gob.es", "elecciones.mir.es", "interior.gob.es", "datos.gob.es"],
+      "automation": "automated",
+      "cacheBusterQuery": true,
+      "robotsCheckedAt": "2027-01-01",
+      "robotsNotes": "infoelectoral.interior.gob.es robots.txt Allow: /; Content-Signal search=yes, ai-train=no, use=reference. Automated pull limited to official count JSON/files for display/reference — not AI training, not media HTML scraping.",
+      "termsUrl": "https://datos.gob.es/es/aviso-legal",
+      "termsNotes": "Spanish public-sector reuse (Ley 37/2007). RTVE site content remains prohibited without prior written authorization (separate MEDIA_ES_RESULTS hold).",
+      "adapter": "scripts/election-night"
+    },
+    {
+      "id": "nz-2026-11-07",
+      "body": "Electoral Commission",
+      "attribution": "Electoral Commission official results",
+      "resultsUrl": "https://electionresults.govt.nz/",
+      "hosts": ["electionresults.govt.nz"],
+      "automation": "manual",
+      "cacheBusterQuery": false,
+      "robotsCheckedAt": "2027-01-01",
+      "robotsNotes": "electionresults.govt.nz robots.txt returned HTTP 403 from this environment; results host previously returned 403 to automated fetches. Keep manual entry from the Commission only.",
+      "termsNotes": "Official Commission results only; no media live blogs as the results source.",
+      "adapter": "scripts/election-night"
+    },
+    {
+      "id": "ie-2026-seanad",
+      "body": "Houses of the Oireachtas",
+      "attribution": "Houses of the Oireachtas official results",
+      "resultsUrl": "https://www.oireachtas.ie/en/elections/",
+      "hosts": ["oireachtas.ie", "data.oireachtas.ie"],
+      "automation": "manual",
+      "cacheBusterQuery": false,
+      "robotsCheckedAt": "2027-01-01",
+      "robotsNotes": "robots.txt Disallow: /*? — query-string cache-busting would violate robots. No stable official JSON count URL configured. Manual until a robots-safe official file URL is listed.",
+      "adapter": "scripts/election-night"
+    },
+    {
+      "id": "it-2026-chieti",
+      "body": "Ministero dell’Interno (Eligendo)",
+      "attribution": "Ministero dell’Interno (Eligendo) official results",
+      "resultsUrl": "https://elezioni.interno.gov.it/",
+      "hosts": ["elezioni.interno.gov.it"],
+      "automation": "manual",
+      "cacheBusterQuery": true,
+      "robotsCheckedAt": "2027-01-01",
+      "robotsNotes": "elezioni.interno.gov.it/robots.txt returned HTML (not a robots file) from this environment. No machine-readable official JSON URL configured — keep manual.",
+      "adapter": "scripts/election-night"
+    },
+    {
+      "id": "pl-2026-senat-20",
+      "body": "Państwowa Komisja Wyborcza",
+      "attribution": "Państwowa Komisja Wyborcza official results",
+      "resultsUrl": "https://wybory.gov.pl/",
+      "hosts": ["wybory.gov.pl"],
+      "automation": "manual",
+      "cacheBusterQuery": true,
+      "robotsCheckedAt": "2027-01-01",
+      "robotsNotes": "wybory.gov.pl/robots.txt returned HTML rather than robots rules. No official JSON count URL configured — keep manual.",
+      "adapter": "scripts/election-night"
+    },
+    {
+      "id": "au-vic-2026",
+      "body": "Victorian Electoral Commission",
+      "attribution": "Victorian Electoral Commission official results",
+      "resultsUrl": "https://www.vec.vic.gov.au/results",
+      "hosts": ["vec.vic.gov.au"],
+      "automation": "automated",
+      "cacheBusterQuery": true,
+      "robotsCheckedAt": "2027-01-01",
+      "robotsNotes": "robots.txt Disallow covers CMS paths (/sitecore/, /assets/, search, etc.); /results is not disallowed. Fetcher still accepts only schema-1 JSON from an allowlisted host — HTML is never scraped into numbers.",
+      "adapter": "scripts/election-night"
+    },
+    {
+      "id": "ch-2026-11-29",
+      "body": "Federal Statistical Office",
+      "attribution": "Federal Statistical Office official results",
+      "resultsUrl": "https://www.bfs.admin.ch/bfs/de/home/statistiken/politik/abstimmungen.html",
+      "hosts": ["bfs.admin.ch"],
+      "automation": "automated",
+      "cacheBusterQuery": true,
+      "robotsCheckedAt": "2027-01-01",
+      "robotsNotes": "robots.txt User-agent: * Disallow: (empty) — crawl allowed. Still requires a schema-1 JSON official file before numbers publish.",
+      "adapter": "scripts/election-night"
+    },
+    {
+      "id": "tw-2026-local",
+      "body": "Central Election Commission",
+      "attribution": "Central Election Commission official results",
+      "resultsUrl": "https://www.cec.gov.tw/",
+      "hosts": ["cec.gov.tw"],
+      "automation": "manual",
+      "cacheBusterQuery": false,
+      "robotsCheckedAt": "2027-01-01",
+      "robotsNotes": "cec.gov.tw robots.txt returned HTTP 403. Keep manual.",
+      "adapter": "scripts/election-night"
+    },
+    {
+      "id": "ee-2027-03-07",
+      "body": "National Electoral Service",
+      "attribution": "National Electoral Service official results",
+      "resultsUrl": "https://www.valimised.ee/",
+      "hosts": ["valimised.ee"],
+      "automation": "manual",
+      "cacheBusterQuery": false,
+      "robotsCheckedAt": "2027-01-01",
+      "robotsNotes": "Drupal robots.txt Disallow includes /admin/, /search/, and several system paths; no verified public JSON results endpoint configured. Keep manual until a robots-safe official file URL is listed.",
+      "adapter": "scripts/election-night"
+    },
+    {
+      "id": "nl-2027-03-17",
+      "body": "Kiesraad",
+      "attribution": "Kiesraad official results",
+      "resultsUrl": "https://www.verkiezingsuitslagen.nl/",
+      "hosts": ["verkiezingsuitslagen.nl"],
+      "automation": "manual",
+      "cacheBusterQuery": true,
+      "robotsCheckedAt": "2027-01-01",
+      "robotsNotes": "robots.txt fetch failed SSL certificate verification from this environment. Keep manual until robots can be confirmed and an official file URL is listed.",
+      "adapter": "scripts/election-night"
+    },
+    {
+      "id": "fi-2027-04-18",
+      "body": "Ministry of Justice (vaalit.fi)",
+      "attribution": "Ministry of Justice (vaalit.fi) official results",
+      "resultsUrl": "https://tulospalvelu.vaalit.fi/",
+      "hosts": ["tulospalvelu.vaalit.fi"],
+      "automation": "automated",
+      "cacheBusterQuery": true,
+      "robotsCheckedAt": "2027-01-01",
+      "robotsNotes": "tulospalvelu.vaalit.fi/robots.txt returned HTTP 404 (no crawl restrictions found). Still requires schema-1 JSON before numbers publish.",
+      "adapter": "scripts/election-night"
+    }
+  ],
+  "exitPolls": {
+    "id": "il-2026-exit-polls",
+    "automation": "manual",
+    "policy": "Seat numbers only, as attributed facts (e.g. “Channel 12 exit poll”), entered manually or restated in this site’s own layout. Do not scrape broadcaster sites. Source links are attribution, not a scrape target."
+  }
+}

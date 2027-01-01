@@ -8,7 +8,8 @@
 //      IL_RESULTS_FINAL=1  label the count final (set only after the CEC
 //                          publishes the final results)
 // Legal: before polls close (trackerOpensAt) nothing is fetched and the file
-// carries no counts. Polls and exit polls are never read.
+// carries no counts. Polls and exit polls are never read. Automation policy for
+// the CEC CSV is recorded in src/data/official-results-sources.json.
 import { existsSync, readFileSync, mkdirSync, appendFileSync } from "node:fs";
 import path from "node:path";
 import { decode, totalCsv, buildDoc } from "./lib.mjs";

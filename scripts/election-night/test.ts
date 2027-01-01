@@ -15,6 +15,7 @@ import {
 } from "../../src/data/election-night";
 import { FEEDS, hostAllowed } from "./feeds.mjs";
 import { acceptOfficial, OPENS, writeFeed } from "./fetch.mjs";
+import { automationAllowed, officialSourceById } from "../official-results/registry.mjs";
 
 const errors: string[] = [];
 const nightIds = NIGHT_ELECTIONS.map((item) => item.id);
@@ -40,8 +41,11 @@ for (const feed of FEEDS) {
   const host = new URL(window.officialResults.url).hostname;
   if (!hostAllowed(host, feed.hosts)) errors.push(`${feed.id} does not allow ${host}`);
   if (feedPath(feed.id) !== `/il-live/${feed.id}/results.json`) errors.push(`${feed.id} feed path`);
+  if (!officialSourceById(feed.id)) errors.push(`${feed.id} missing from official-results-sources.json`);
 }
 if (feedIds.includes("il-2026-knesset")) errors.push("Israel must stay on scripts/il-live");
+if (automationAllowed("nz-2026-11-07")) errors.push("NZ automation must stay manual (robots/host 403)");
+if (automationAllowed("ie-2026-seanad")) errors.push("IE automation must stay manual (robots Disallow /*?)");
 
 const before = Date.parse("2026-11-06T10:59:00+00:00");
 const after = Date.parse("2026-11-06T11:00:00+00:00");
