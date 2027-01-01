@@ -1,9 +1,10 @@
 /* Map the General cookie banner for Google Analytics (Consent Mode v2).
-   The Google tag is downloaded only after "Accept". Reject and no choice
-   do not load gtag.js and do not send a cookieless hit. The choice is kept
-   in localStorage. Any element with data-consent-open reopens the banner.
-   Copy follows the page language: the second path segment (/es/en/, /il/he/)
-   or, failing that, <html lang>. */
+   The Google tag is downloaded only after "Accept". Reject, Global Privacy
+   Control (GPC), and no choice do not load gtag.js and do not send a
+   cookieless hit. page_location is sent without query strings. The choice is
+   kept in localStorage. Any element with data-consent-open reopens the banner
+   ("Cookie settings"). Copy follows the page language: the second path
+   segment (/es/en/, /il/he/) or, failing that, <html lang>. */
 (function () {
   if (window.__mtgConsentBoot) return;
   window.__mtgConsentBoot = true;
@@ -11,16 +12,16 @@
   var COPY = {
     en: {
       aria: "Cookie choices",
-      body: "We use Google Analytics cookies to count visits, only if you accept. The Google script loads only after Accept. Cloudflare Web Analytics (cookieless) runs either way. ",
+      body: "We use Google Analytics cookies to count visits, only if you accept. The Google script loads only after Accept. Cloudflare Web Analytics (cookieless) runs either way. Display-ad scripts stay off until a certified consent setup is released. ",
       privacy: "Privacy Policy",
       href: "/privacy/#google-analytics",
       accept: "Accept",
       reject: "Reject",
-      choices: "Cookie choices"
+      choices: "Cookie settings"
     },
     es: {
       aria: "Opciones de cookies",
-      body: "Usamos cookies de Google Analytics para contar visitas, solo si acepta. El script de Google se carga solo después de Aceptar. Cloudflare Web Analytics (sin cookies) funciona igual. ",
+      body: "Usamos cookies de Google Analytics para contar visitas, solo si acepta. El script de Google se carga solo después de Aceptar. Cloudflare Web Analytics (sin cookies) funciona igual. Los scripts de anuncios permanecen desactivados hasta un consentimiento certificado. ",
       privacy: "Política de privacidad",
       href: "/privacy/#google-analytics-es",
       accept: "Aceptar",
@@ -29,7 +30,7 @@
     },
     fr: {
       aria: "Choix de cookies",
-      body: "Nous utilisons des cookies Google Analytics pour compter les visites, seulement si vous acceptez. Le script Google se charge seulement après Accepter. Cloudflare Web Analytics (sans cookies) fonctionne dans tous les cas. ",
+      body: "Nous utilisons des cookies Google Analytics pour compter les visites, seulement si vous acceptez. Le script Google se charge seulement après Accepter. Cloudflare Web Analytics (sans cookies) fonctionne dans tous les cas. Les scripts publicitaires restent désactivés jusqu’à un consentement certifié. ",
       privacy: "Politique de confidentialité",
       href: "/privacy/#google-analytics-fr",
       accept: "Accepter",
@@ -38,7 +39,7 @@
     },
     de: {
       aria: "Cookie-Auswahl",
-      body: "Wir verwenden Google-Analytics-Cookies, um Besuche zu zählen, nur wenn Sie akzeptieren. Das Google-Skript lädt erst nach Akzeptieren. Cloudflare Web Analytics (ohne Cookies) läuft in jedem Fall. ",
+      body: "Wir verwenden Google-Analytics-Cookies, um Besuche zu zählen, nur wenn Sie akzeptieren. Das Google-Skript lädt erst nach Akzeptieren. Cloudflare Web Analytics (ohne Cookies) läuft in jedem Fall. Werbeskripte bleiben aus, bis eine zertifizierte Einwilligung freigegeben ist. ",
       privacy: "Datenschutzerklärung",
       href: "/privacy/#google-analytics-de",
       accept: "Akzeptieren",
@@ -47,7 +48,7 @@
     },
     it: {
       aria: "Scelte sui cookie",
-      body: "Usiamo cookie di Google Analytics per contare le visite, solo se accetti. Lo script di Google si carica solo dopo Accetta. Cloudflare Web Analytics (senza cookie) funziona in ogni caso. ",
+      body: "Usiamo cookie di Google Analytics per contare le visite, solo se accetti. Lo script di Google si carica solo dopo Accetta. Cloudflare Web Analytics (senza cookie) funziona in ogni caso. Gli script pubblicitari restano disattivati finché non c’è un consenso certificato. ",
       privacy: "Informativa sulla privacy",
       href: "/privacy/#google-analytics-it",
       accept: "Accetta",
@@ -56,7 +57,7 @@
     },
     pl: {
       aria: "Ustawienia cookies",
-      body: "Używamy plików cookie Google Analytics, aby liczyć odwiedziny, tylko jeśli akceptujesz. Skrypt Google ładuje się dopiero po Akceptuj. Cloudflare Web Analytics (bez plików cookie) działa zawsze. ",
+      body: "Używamy plików cookie Google Analytics, aby liczyć odwiedziny, tylko jeśli akceptujesz. Skrypt Google ładuje się dopiero po Akceptuj. Cloudflare Web Analytics (bez plików cookie) działa zawsze. Skrypty reklamowe pozostają wyłączone do czasu certyfikowanej zgody. ",
       privacy: "Polityka prywatności",
       href: "/privacy/#google-analytics-pl",
       accept: "Akceptuj",
@@ -65,7 +66,7 @@
     },
     pt: {
       aria: "Opções de cookies",
-      body: "Usamos cookies do Google Analytics para contar visitas, somente se você aceitar. O script do Google é carregado só depois de Aceitar. O Cloudflare Web Analytics (sem cookies) funciona de qualquer forma. ",
+      body: "Usamos cookies do Google Analytics para contar visitas, somente se você aceitar. O script do Google é carregado só depois de Aceitar. O Cloudflare Web Analytics (sem cookies) funciona de qualquer forma. Scripts de anúncios ficam desligados até haver consentimento certificado. ",
       privacy: "Política de privacidade",
       href: "/privacy/#google-analytics",
       accept: "Aceitar",
@@ -74,7 +75,7 @@
     },
     he: {
       aria: "בחירת עוגיות",
-      body: "אנחנו משתמשים בעוגיות של Google Analytics כדי לספור ביקורים, רק אם תאשרו. הסקריפט של Google נטען רק אחרי אישור. Cloudflare Web Analytics (בלי עוגיות) פועל בכל מקרה. ",
+      body: "אנחנו משתמשים בעוגיות של Google Analytics כדי לספור ביקורים, רק אם תאשרו. הסקריפט של Google נטען רק אחרי אישור. Cloudflare Web Analytics (בלי עוגיות) פועל בכל מקרה. סקריפטי פרסום נשארים כבויים עד להסכמה מוסמכת. ",
       privacy: "מדיניות פרטיות",
       href: "/privacy/#google-analytics",
       accept: "אישור",
@@ -83,7 +84,7 @@
     },
     sr: {
       aria: "Izbor kolačića",
-      body: "Koristimo kolačiće Google Analytics da bismo brojali posete, samo ako prihvatite. Google skripta se učitava tek posle Prihvati. Cloudflare Web Analytics (bez kolačića) radi u svakom slučaju. ",
+      body: "Koristimo kolačiće Google Analytics da bismo brojali posete, samo ako prihvatite. Google skripta se učitava tek posle Prihvati. Cloudflare Web Analytics (bez kolačića) radi u svakom slučaju. Reklamne skripte ostaju isključene do sertifikovanog pristanka. ",
       privacy: "Politika privatnosti",
       href: "/privacy/#google-analytics",
       accept: "Prihvati",
@@ -92,7 +93,7 @@
     },
     et: {
       aria: "Küpsiste valik",
-      body: "Kasutame Google Analyticsi küpsiseid külastuste loendamiseks ainult siis, kui nõustute. Google'i skript laaditakse pärast nuppu Nõustun. Cloudflare Web Analytics (küpsisteta) töötab igal juhul. ",
+      body: "Kasutame Google Analyticsi küpsiseid külastuste loendamiseks ainult siis, kui nõustute. Google'i skript laaditakse pärast nuppu Nõustun. Cloudflare Web Analytics (küpsisteta) töötab igal juhul. Reklaamiskriptid püsivad väljas kuni sertifitseeritud nõusolekuni. ",
       privacy: "Privaatsus",
       href: "/privacy/#google-analytics",
       accept: "Nõustun",
@@ -101,7 +102,7 @@
     },
     nl: {
       aria: "Cookiekeuze",
-      body: "We gebruiken cookies van Google Analytics om bezoeken te tellen, alleen als u akkoord gaat. Het Google-script laadt pas na Akkoord. Cloudflare Web Analytics (zonder cookies) werkt hoe dan ook. ",
+      body: "We gebruiken cookies van Google Analytics om bezoeken te tellen, alleen als u akkoord gaat. Het Google-script laadt pas na Akkoord. Cloudflare Web Analytics (zonder cookies) werkt hoe dan ook. Advertentiescripts blijven uit tot gecertificeerde toestemming. ",
       privacy: "Privacy",
       href: "/privacy/#google-analytics",
       accept: "Akkoord",
@@ -110,7 +111,7 @@
     },
     fi: {
       aria: "Evästevalinta",
-      body: "Käytämme Google Analytics -evästeitä käyntien laskemiseen vain, jos hyväksytte. Googlen skripti latautuu vasta Hyväksy-painikkeen jälkeen. Cloudflare Web Analytics (ilman evästeitä) toimii joka tapauksessa. ",
+      body: "Käytämme Google Analytics -evästeitä käyntien laskemiseen vain, jos hyväksytte. Googlen skripti latautuu vasta Hyväksy-painikkeen jälkeen. Cloudflare Web Analytics (ilman evästeitä) toimii joka tapauksessa. Mainosskriptit pysyvät pois päältä kunnes sertifioitu suostumus on käytössä. ",
       privacy: "Tietosuoja",
       href: "/privacy/#google-analytics",
       accept: "Hyväksy",
@@ -119,7 +120,7 @@
     },
     bg: {
       aria: "Избор за бисквитки",
-      body: "Използваме бисквитки на Google Analytics, за да броим посещенията, само ако приемете. Скриптът на Google се зарежда само след Приемам. Cloudflare Web Analytics (без бисквитки) работи и в двата случая. ",
+      body: "Използваме бисквитки на Google Analytics, за да броим посещенията, само ако приемете. Скриптът на Google се зарежда само след Приемам. Cloudflare Web Analytics (без бисквитки) работи и в двата случая. Рекламните скриптове остават изключени до сертифицирано съгласие. ",
       privacy: "Политика за поверителност",
       href: "/privacy/#google-analytics",
       accept: "Приемам",
@@ -159,9 +160,12 @@
     window.gtag("set", "url_passthrough", false);
     window.gtag("consent", "update", { analytics_storage: "granted" });
     window.gtag("js", new Date());
+    var cleanLocation = location.origin + location.pathname;
     window.gtag("config", id, {
       allow_google_signals: false,
-      allow_ad_personalization_signals: false
+      allow_ad_personalization_signals: false,
+      page_location: cleanLocation,
+      page_path: location.pathname
     });
     var s = document.createElement("script");
     s.async = true;
@@ -267,8 +271,22 @@
   function isInstantRedirect() {
     return !!document.querySelector('meta[http-equiv="refresh"]');
   }
+  function gpcEnabled() {
+    try {
+      if (navigator.globalPrivacyControl === true) return true;
+    } catch (e) {}
+    return false;
+  }
   function init() {
     var v = read();
+    if (gpcEnabled() && v !== "granted") {
+      // GPC is treated as Reject for analytics (nonessential tracking).
+      if (v !== "denied") save("denied");
+      v = "denied";
+      if (window.__mtgGaId) window["ga-disable-" + window.__mtgGaId] = true;
+      gtagSafe("consent", "update", { analytics_storage: "denied" });
+      clearGaCookies();
+    }
     if (v === "granted") loadGa();
     if (isInstantRedirect()) return;
     ensureFooterControl();
@@ -286,6 +304,10 @@
   // skips while hydrating; the footer control still waits for load.
   function early() {
     var v = read();
+    if (gpcEnabled()) {
+      if (v !== "denied") save("denied");
+      return;
+    }
     if (v === "granted" || v === "denied") return;
     if (isInstantRedirect()) return;
     show(false, true);

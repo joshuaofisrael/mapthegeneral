@@ -91,8 +91,8 @@ export default async function ResultsPage({ params }: { params: Promise<{ lang: 
       title={es ? "Resultados de las elecciones generales 2026 en directo" : "Spain election results map, live: general election, 29 November 2026"}
       lede={
         es
-          ? "Esta página copiará el escrutinio oficial del Ministerio del Interior cuando empiece, con la hora de lectura. No atribuye escaños y no declara una mayoría."
-          : "This page will copy the Ministry of the Interior's official count once it starts, with the time each figure was read. It does not assign seats and it does not declare a majority."
+          ? "Esta página copiará el escrutinio oficial del Ministerio del Interior (Infoelectoral) cuando empiece, con la hora de lectura y la cita de fuente exigida por las condiciones de reutilización del sector público. No usa cifras de RTVE ni de El País. No atribuye escaños y no declara una mayoría."
+          : "This page will copy the Ministry of the Interior's official count (Infoelectoral) once it starts, with the read time and the source citation required under Spanish public-sector reuse terms. It does not use RTVE or El País figures. It does not assign seats and it does not declare a majority."
       }
       officeHref={info.url}
       officeLabel="Infoelectoral, Ministerio del Interior"

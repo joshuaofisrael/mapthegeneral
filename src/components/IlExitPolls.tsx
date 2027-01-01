@@ -1,5 +1,6 @@
 /** data-il-exit-polls — television sample copy below stays inside this marker. */
 import { IL_TRACKER_OPENS_AT, type IlLang } from "@/data/il-results";
+import { LEGAL_HOLD } from "@/data/legal-holds";
 import data from "@/data/il-2026-exit-polls.json";
 
 type SeatMap = Record<string, number>;
@@ -67,6 +68,39 @@ function Bars({ lang, parties }: { lang: IlLang; parties: { id: string }[] }) {
 
 export function IlExitPolls({ lang }: { lang: IlLang }) {
   if (Date.now() < Date.parse(IL_TRACKER_OPENS_AT)) return null;
+  if (LEGAL_HOLD.IL_EXIT_POLLS) {
+    const hold =
+      lang === "he"
+        ? {
+            title: "מדגמי טלוויזיה (מוחזקים לבדיקת זכויות)",
+            body: "טבלאות המנדטים שהועתקו מדיווחי מדיה אינן מוצגות כרגע. אין בידינו רישיון מסחרי כתוב לשימוש זה.",
+          }
+        : {
+            title: "Unofficial TV seat samples (rights hold)",
+            body: "Copied broadcaster seat tables are withheld pending a written rights review. Attribution is not permission.",
+          };
+    const other: IlLang = lang === "he" ? "en" : "he";
+    return (
+      <section data-il-exit-polls data-legal-hold="il-exit-polls" className="mb-10 rounded-2xl border-2 border-[#8a8175] bg-[#f3f0ea] p-4 sm:p-5" aria-labelledby="il-exit-polls">
+        <h2 id="il-exit-polls" className="text-2xl font-bold text-ink">
+          {hold.title}
+        </h2>
+        <div role="note" className="mt-3 space-y-2 rounded-xl border border-[#8a8175] bg-white p-3 text-sm font-semibold leading-6 text-ink">
+          <p lang={lang}>{DISCLAIMER[lang]}</p>
+          <p lang={other}>{DISCLAIMER[other]}</p>
+        </div>
+        <p className="mt-3 text-sm leading-6 text-ink" role="status">
+          {hold.body}
+        </p>
+        <p className="mt-3 text-sm">
+          <a className="text-navy underline" href="https://votes.bechirot.gov.il/" rel="noopener noreferrer">
+            Central Elections Committee results
+          </a>
+        </p>
+        <span hidden data-il-sample-end="" />
+      </section>
+    );
+  }
   const polls = data.polls.filter((poll) => sumSeats(poll.seats) === 120);
   const chartPolls = polls.filter((poll) => poll.showOnChart);
   const ranked = [...data.parties].sort((a, b) => {

@@ -23,15 +23,18 @@ export default function AdvertisingPage() {
       />
       <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Advertising" }]} />
       <PageHeader
-        eyebrow="Last updated 21 November 2026"
+        eyebrow="Last updated 1 January 2027"
         title="Advertising and affiliate disclosure"
-        lede={`${SITE.name} may show display ads. It does not sell political ads, and it does not endorse candidates or parties.`}
+        lede={`${SITE.name} may show display ads after the current advertising hold is released. It does not sell political ads, and it does not endorse candidates or parties.`}
       />
       <div className="prose-legal">
         <h2>Who sells the ads</h2>
         <p>
-          {SITE.name} may show advertisements from Ezoic Inc. Ezoic
-          and its partners choose and measure those ads. {SITE.legalName} does not write the ads and does not pick the advertiser
+          {SITE.name} may show advertisements from Ezoic Inc. after a reversible legal hold
+          (LEGAL_HOLD.EZOIC) is released and a Google-certified consent management platform is
+          configured for visitors in the European Economic Area, the United Kingdom, and Switzerland.
+          While the hold is active, Ezoic scripts are not loaded; ads.txt seller lines stay.
+          Ezoic and its partners choose and measure those ads. {SITE.legalName} does not write the ads and does not pick the advertiser
           for a particular visit. An advertisement is not an endorsement by {SITE.legalName} or by{" "}
           {SITE.name}.
         </p>
