@@ -24,9 +24,9 @@ export default function CopyrightPage() {
       />
       <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Copyright" }]} />
       <PageHeader
-        eyebrow="Last updated 23 October 2026"
+        eyebrow="Last updated 1 January 2027"
         title="Copyright, content use, and corrections"
-        lede={`Original text on ${SITE.name} belongs to ${SITE.legalName}. Notices are sent through the contact form.`}
+        lede={`Original text on ${SITE.name} belongs to ${SITE.legalName}. Corrections and takedown requests go through the contact form and are reviewed promptly.`}
       />
       <div className="prose-legal">
         <h2>Copyright owner</h2>
@@ -108,6 +108,23 @@ export default function CopyrightPage() {
         <p>
           This process is how {SITE.name} handles copyright complaints. It is not a statement that a
           particular work is registered, and it is not legal advice.
+        </p>
+        <h2 id="takedown">Corrections and takedown requests</h2>
+        <p>
+          {SITE.legalName} reviews corrections and takedown requests for disputed content and removes
+          or corrects material promptly when the request is supported. Use the{" "}
+          <Link href="/contact/">contact form</Link> (or the “Report an error” link on a page, which
+          attaches that page address). Say what is wrong or what should come down, and include a
+          source or rights basis when you have one. Do not send identity documents, voter numbers, or
+          ballot photos.
+        </p>
+        <p>
+          Public facts such as seat numbers, who leads, dates, and official results may appear in this
+          site’s own layout with attribution and a link. Requests that clearly concern owned or
+          protected material—copied images or graphics, word-for-word article text, distinctive
+          written analysis, or data whose terms explicitly prohibit reuse—are treated as takedown
+          requests under the copyright complaint process above and are removed or disabled when they
+          appear to infringe or to violate those terms.
         </p>
         <h2 id="corrections">Corrections policy</h2>
         <p>

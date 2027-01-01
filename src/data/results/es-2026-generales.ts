@@ -9,10 +9,13 @@ const POLL_BAN = WINDOW.rules.find((rule) => rule.kind === "poll-ban")!;
  * Add rows only from the Ministerio del Interior results service (Infoelectoral
  * / resultados.interior.gob.es), with the read time, after WINDOW.trackerOpensAt.
  *
- * LEGAL_HOLD.MEDIA_ES_RESULTS: do not add figures, maps, or tables from RTVE,
- * El País, or other media. Attribution alone is not permission. Prefer Interior
- * open results under Spanish public-sector reuse terms (Ley 37/2007); cite the
- * source and the date the figures were last updated when publishing.
+ * LEGAL_HOLD.MEDIA_ES_RESULTS: do not copy RTVE/El País graphics, article text,
+ * or other media packaging. RTVE’s aviso legal reserves reproduction,
+ * modification, and public communication of website content and requires prior
+ * written authorization (clause cited in src/data/legal-holds.ts and
+ * LEGAL_GATE_REPORT.md) — an explicit reuse prohibition for RTVE site material.
+ * Public seat/vote facts may later come from Ministerio del Interior /
+ * Infoelectoral under Ley 37/2007 reuse (cite source + update date).
  */
 export const ES_2026_RESULTS: ElectionResults = {
   id: WINDOW.id,

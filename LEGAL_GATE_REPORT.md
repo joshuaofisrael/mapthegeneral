@@ -4,6 +4,35 @@ Branch: `legal-gate-2027-01` (draft PR only; do not merge; do not deploy).
 Operator: Joshua Israel Ventures LLC. Domain: mapthegeneral.com.  
 This report does **not** claim zero risk or legal compliance.
 
+## Owner policy revision (1 Jan 2027)
+
+1. **Public facts stay up** — exit-poll seat numbers, results, who leads, dates — in this site’s own layout with attribution (e.g. “Channel 12 exit poll”) and a link. Facts are not owned. Do not reproduce broadcaster graphics or article text.
+2. **Take down only clearly owned/protected material** — copied images/graphics, word-for-word article text, distinctive written analysis, or data under terms that explicitly prohibit reuse (**cite the clause**).
+3. **Corrections and takedown requests** — `/copyright/#takedown` states that disputed content is reviewed and removed promptly via the contact form.
+4. **Ezoic / consent** — unchanged from the original gate (scripts held; Consent Mode + banner keep).
+
+### Stays up (this revision)
+
+| Content | Why it stays |
+|---------|--------------|
+| Israeli broadcaster exit-poll **seat numbers** in `IlExitPolls` (own table/SVG bars) | Public facts; attributed with “{Channel} exit poll” labels + source links; no broadcaster graphics/text |
+| Spain **Interior / Infoelectoral** results path (empty awaiting table) | Official public-sector figures under Ley 37/2007 reuse when published |
+| First-party AI heroes / OG art with “AI-generated image” caption | Not third-party election graphics |
+| Consent gating (gtag after Accept, GPC, Cookie settings, `page_location` strip) | EEA/ePrivacy remediation kept |
+| Legal pages, ads.txt seller lines, CF beacon (as disclosed) | Brief: keep IDs; gate scripts not delete authorization |
+
+### Comes down / stays withheld (this revision)
+
+| Content | Why |
+|---------|-----|
+| RTVE / El País (and similar) **copied results packaging** — graphics, article prose, media-hosted tables if ever added | **Cite:** RTVE aviso legal (`https://www.rtve.es/comunes/aviso_legal.html`) reserves reproduction, modification, and public communication of website content and requires **prior written authorization**. Preventive `LEGAL_HOLD.MEDIA_ES_RESULTS=true` (no such assets found in repo). |
+| Ezoic **runtime scripts** (`ezojs` / `ezoicanalytics`) | No Google-certified CMP; ePrivacy/consent risk. ads.txt kept. `LEGAL_HOLD.EZOIC=true`. |
+| Broadcaster **graphics** and **word-for-word article text** for IL exit polls | Owned/protected presentation — not reproduced; only seat facts + attribution |
+
+### Minimized deletions
+
+`LEGAL_HOLD.IL_EXIT_POLLS` flipped **false**; hold UI removed; factual seat tables restored. Archive under `_legal_hold/` retained as evidence only (not served).
+
 ## Overlapping open PRs (listed; not merged)
 
 | PR | Branch | Relevance |
@@ -23,31 +52,32 @@ Automated HTTPS fetches to `https://mapthegeneral.com/*` returned Cloudflare man
 
 | domain | exact URL | observed issue | priority | current evidence | fix made | test results | unresolved requirement / owner |
 |--------|-----------|----------------|----------|------------------|----------|--------------|--------------------------------|
-| mapthegeneral.com | `/es/en/results/`, `/es/es/results/` | P0 rights check: RTVE/El País election results data | P0 | Repo checkout has **no** RTVE/El País results datasets, maps, or image assets. `src/data/results/es-2026-generales.ts` is `awaiting` with empty `rows`, source `https://www.infoelectoral.interior.gob.es/`. RTVE aviso legal (fetched 2027-01-01) reserves reproduction without prior written authorization. El País aviso-legal URL returned HTTP 403 here. | `LEGAL_HOLD.MEDIA_ES_RESULTS=true`; Spain results allowlist + `scripts/check-spain-results-rights.ts` in postbuild; page copy states Interior-only / no RTVE or El País figures; rebuild path = Interior Infoelectoral under Ley 37/2007 reuse (cite source + update date). Evidence folder `_legal_hold/README.md`. | `spain-results-rights: OK`; build green | Counsel: confirm Interior reuse citation wording before first live count. Joshua: if live site ever published RTVE/El País-derived tables, port hold + rebuild from Interior. |
-| mapthegeneral.com | Spain map/image assets | Copied RTVE/El País maps or photos | P0 | `public/images/heroes/es*` and `public/images/og/es.webp` are AI-generated first-party heroes (`data/review/asset-rights.json`); `CountryHero` figcaption “AI-generated image”. No third-party Spain election map images found. | no finding for copied RTVE/El País maps/images in repo; AI label already present | license-manifest rows; visual caption present in component | Monitor live-only assets when CF access available. |
-| mapthegeneral.com | `/il/en/results/`, `/il/he/results/` | Media-copied TV seat-sample tables without written reuse rights | P0 | `src/data/il-2026-exit-polls.json` copies Kan/Ch12/Ch13 seat maps via Times of Israel / Israel Hayom URLs; attribution ≠ permission. | `LEGAL_HOLD.IL_EXIT_POLLS=true`; UI withholds tables, keeps required bilingual disclaimer; archive `_legal_hold/il-2026-exit-polls.json` | election-law check passes with hold UI | Counsel/Joshua: written license or delete permanently; prefer CEC-only figures. |
-| mapthegeneral.com | sitewide HTML head | Ezoic `ezojs` / `ezoicanalytics` loaded before consent; no Google-certified CMP | P0 (EEA/ePrivacy, Spain audience) | `src/lib/ezoic.ts` previously inserted scripts on every export; privacy said scripts load on every page; Gatekeeper CMP not loaded. | `LEGAL_HOLD.EZOIC=true`; stamp strips/withholds scripts; `ads.txt` kept; privacy + advertising updated 1 Jan 2027; banner notes ads scripts stay off | consent-test: no Ezoic requests on first load / reject / GPC / Accept; ezoic stamp hold active | Joshua: certified CMP before releasing Ezoic; until then keep hold. Non-personalized-only config still needs CMP review for EEA ads. |
-| mapthegeneral.com | `/consent.js` | GPC and query stripping incomplete; withdraw label | P0/P1 | Prior consent.js: no GPC; gtag `config` lacked `page_location` strip; EN footer said “Cookie choices”. | GPC → denied; `page_location`/`page_path` without query; EN “Cookie settings”; Consent Mode defaults denied until Accept; gtag still only after Accept | consent-test PASS (local); source checks for GPC/page_location/Cookie settings | Live consent retest after CF access. Hydration #418 can remove early banner DOM (see #263); footer reopen may need hardening — owner engineer. |
-| mapthegeneral.com | `/privacy/`, `/advertising/` | Policy said Ezoic loads on every page while CMP absent | P0 | Privacy Advertising section previously: “loads scripts … on every page”. | Text updated to describe hold + CMP gap; advertising page same | legal-pages: no finding | Counsel: review EEA wording after CMP choice. |
-| mapthegeneral.com | `/`, `/privacy/`, `/terms/`, `/imprint/`, `/copyright/`, `/disclaimer/`, `/advertising/`, `/contact/` | Legal pages / operator naming / ads.txt | P1 | LLC named on imprint/privacy/terms; ads.txt present | no finding (left intact; ads gated not deleted) | `check-legal-pages.mjs`: no finding | none for this sprint |
-| mapthegeneral.com | `/`, `/es/en/results/`, `/privacy/` | WCAG 2.2 AA target (automated) | P1 | axe-core on three pages | no serious/critical axe finding | `test-a11y.mjs`: 0 serious/critical | Manual keyboard/screenreader still required — qualified a11y review. Automation ≠ conformance. |
-| mapthegeneral.com | Cloudflare Web Analytics beacon | Always-on cookieless beacon | monitor | `layout.tsx` beacon token present; disclosed as cookieless | left intact per brief (keep CF beacon IDs) | observed in export | Counsel: confirm necessity classification for EEA if challenged. |
-| mapthegeneral.com | `src/data/us-2026-live-updates.json` | Editorial summaries of AP/Guardian race calls | monitor | Attributed media reporting, not Spain P0 | not held this sprint (out of Spain P0 focus); recorded in license-adjacent notes | n/a | Counsel if US midterms pages are re-exposed heavily. |
+| mapthegeneral.com | `/es/en/results/`, `/es/es/results/` | P0 rights: RTVE/El País owned packaging vs Interior facts | P0 | Repo has **no** RTVE/El País results datasets, maps, or image assets. `es-2026-generales.ts` awaiting Interior. RTVE aviso legal (fetched 2027-01-01) requires prior written authorization for site content reuse. El País aviso-legal URL HTTP 403 here. | Keep `LEGAL_HOLD.MEDIA_ES_RESULTS=true` citing RTVE clause; allowlist + `check-spain-results-rights.ts`; Interior-only publish path | `spain-results-rights: OK` | Counsel: Interior citation wording before first live count. |
+| mapthegeneral.com | Spain map/image assets | Copied RTVE/El País maps or photos | P0 | Heroes/OG are first-party AI (`asset-rights.json`); no third-party Spain election maps found | no finding for copied media maps/images | license-manifest | Monitor live-only assets when CF access available. |
+| mapthegeneral.com | `/il/en/results/`, `/il/he/results/` | Exit-poll seat facts previously over-held | P0 → revised | Seat numbers are public facts; JSON attributes Kan/Ch12/Ch13 via source URLs | **Un-hold:** `LEGAL_HOLD.IL_EXIT_POLLS=false`; restore own table/chart; labels like “Channel 12 exit poll” + links; no graphics/article text | election-law check with restored UI | Monitor takedown requests via `/copyright/#takedown`. |
+| mapthegeneral.com | `/copyright/#takedown` | Need clear corrections/takedown contact | P1 | Contact form existed; heading was not explicit | Added **Corrections and takedown requests** (`#takedown`); prompt review/removal; facts-vs-owned framing | legal-pages check | none for this sprint |
+| mapthegeneral.com | sitewide HTML head | Ezoic scripts before consent; no CMP | P0 (EEA/ePrivacy) | Prior every-page script stamp | Keep `LEGAL_HOLD.EZOIC=true`; ads.txt kept; privacy/advertising updated | consent-test: no Ezoic requests | Joshua: certified CMP before releasing Ezoic |
+| mapthegeneral.com | `/consent.js` | GPC / query strip / withdraw label | P0/P1 | Prior gaps | GPC denied; `page_location` strip; “Cookie settings”; gtag after Accept only | consent-test PASS (local) | Live retest after CF access; hydration #418 — see #263 |
+| mapthegeneral.com | `/privacy/`, `/advertising/` | Policy said Ezoic loads every page | P0 | Text vs hold mismatch | Hold + CMP gap described | legal-pages | Counsel after CMP choice |
+| mapthegeneral.com | Trust / legal pages | Operator naming / ads.txt | P1 | LLC named; ads.txt present | left intact | `check-legal-pages.mjs` | none |
+| mapthegeneral.com | `/`, `/es/en/results/`, `/privacy/` | WCAG 2.2 AA target (automated) | P1 | axe-core | no serious/critical | `test-a11y.mjs` | Manual review still required |
+| mapthegeneral.com | CF Web Analytics beacon | Always-on cookieless | monitor | Disclosed | left intact | export | Counsel if necessity challenged |
+| mapthegeneral.com | US live-update editorial summaries | Media reporting summaries | monitor | Attributed; not Spain P0 | not held | n/a | Counsel if heavily re-exposed |
 
-## Tests actually run
+## Tests actually run (after 1 Jan 2027 policy revision)
 
 | test | command / method | result |
 |------|------------------|--------|
-| Build + postbuild gates | `npm run build` | PASS (incl. spain-results-rights, ga loader without inline gtag, ezoic hold, election-law, legal-hold) |
-| Consent (US + EEA-like + GPC + Accept) | `node scripts/test-consent.mjs` against local `out/` | PASS — no gtag/Ezoic before consent or after reject/GPC; gtag after Accept; Ezoic withheld; consent.js has Cookie settings / GPC / page_location strip. Live CF-blocked. |
+| Build + postbuild gates | `npm run build` (Next export + stamps); `npx tsx scripts/check-spain-results-rights.ts`; `npx tsx scripts/check-election-law.ts` | PASS — spain-results-rights OK; election-law OK with restored IL exit-poll UI; Ezoic hold stamp active |
+| Consent | `node scripts/test-consent.mjs` against local `out/` | PASS — no gtag/Ezoic before consent or after reject/GPC; gtag after Accept; Ezoic withheld. Live CF-blocked. |
 | Accessibility | `node scripts/test-a11y.mjs` (axe-core: `/`, `/es/en/results/`, `/privacy/`) | no serious/critical finding |
-| Legal pages | `node scripts/check-legal-pages.mjs` | no finding |
-| License manifest | `license-manifest.csv` | completed for outside/first-party assets reviewed |
+| Legal pages | `node scripts/check-legal-pages.mjs` | no finding; `/copyright/` includes Corrections and takedown requests |
+| License manifest | `license-manifest.csv` | updated for IL facts release + RTVE clause cite |
 
 ## Unresolved (owners)
 
 1. **Joshua** — Google-certified CMP before any EEA/UK/CH personalized (or scripted) ads; keep `LEGAL_HOLD.EZOIC` until then.  
-2. **Counsel** — Interior reuse attribution text for first Spain count; RTVE/El País if any live-only copies surface; IL exit-poll license vs permanent removal.  
+2. **Counsel** — Interior reuse attribution text for first Spain count; confirm RTVE clause application if live-only media copies surface.  
 3. **Qualified engineer** — consent banner survival under React hydration #418 on static export; live consent retest once Cloudflare challenge is passable.  
 4. **This agent** — could not verify live HTML vs repo (CF 403); could not read El País legal page (403).
 

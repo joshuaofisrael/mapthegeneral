@@ -1,6 +1,8 @@
-/** data-il-exit-polls — television sample copy below stays inside this marker. */
+/** data-il-exit-polls — television sample copy below stays inside this marker.
+ * Seat numbers are public facts shown in this site’s own table/chart layout with
+ * broadcaster attribution and a source link. Broadcaster graphics and article
+ * prose are not reproduced. */
 import { IL_TRACKER_OPENS_AT, type IlLang } from "@/data/il-results";
-import { LEGAL_HOLD } from "@/data/legal-holds";
 import data from "@/data/il-2026-exit-polls.json";
 
 type SeatMap = Record<string, number>;
@@ -16,6 +18,11 @@ const DISCLAIMER = {
   en: "These are unofficial TV seat samples published by television channels, not official results. Official results come only from the Central Elections Committee.",
   he: "אלה תחזיות לא רשמיות של מדגמי טלוויזיה שפרסמו ערוצי הטלוויזיה, לא תוצאות רשמיות. התוצאות הרשמיות מגיעות רק מוועדת הבחירות המרכזית.",
 } as const;
+
+function exitPollLabel(poll: Poll, lang: IlLang): string {
+  const name = poll.broadcaster[lang];
+  return lang === "he" ? `מדגם ${name}` : `${name} exit poll`;
+}
 
 function seatCount(seats: Poll["seats"], id: string): number {
   const value = (seats as SeatMap)[id];
@@ -68,39 +75,6 @@ function Bars({ lang, parties }: { lang: IlLang; parties: { id: string }[] }) {
 
 export function IlExitPolls({ lang }: { lang: IlLang }) {
   if (Date.now() < Date.parse(IL_TRACKER_OPENS_AT)) return null;
-  if (LEGAL_HOLD.IL_EXIT_POLLS) {
-    const hold =
-      lang === "he"
-        ? {
-            title: "מדגמי טלוויזיה (מוחזקים לבדיקת זכויות)",
-            body: "טבלאות המנדטים שהועתקו מדיווחי מדיה אינן מוצגות כרגע. אין בידינו רישיון מסחרי כתוב לשימוש זה.",
-          }
-        : {
-            title: "Unofficial TV seat samples (rights hold)",
-            body: "Copied broadcaster seat tables are withheld pending a written rights review. Attribution is not permission.",
-          };
-    const other: IlLang = lang === "he" ? "en" : "he";
-    return (
-      <section data-il-exit-polls data-legal-hold="il-exit-polls" className="mb-10 rounded-2xl border-2 border-[#8a8175] bg-[#f3f0ea] p-4 sm:p-5" aria-labelledby="il-exit-polls">
-        <h2 id="il-exit-polls" className="text-2xl font-bold text-ink">
-          {hold.title}
-        </h2>
-        <div role="note" className="mt-3 space-y-2 rounded-xl border border-[#8a8175] bg-white p-3 text-sm font-semibold leading-6 text-ink">
-          <p lang={lang}>{DISCLAIMER[lang]}</p>
-          <p lang={other}>{DISCLAIMER[other]}</p>
-        </div>
-        <p className="mt-3 text-sm leading-6 text-ink" role="status">
-          {hold.body}
-        </p>
-        <p className="mt-3 text-sm">
-          <a className="text-navy underline" href="https://votes.bechirot.gov.il/" rel="noopener noreferrer">
-            Central Elections Committee results
-          </a>
-        </p>
-        <span hidden data-il-sample-end="" />
-      </section>
-    );
-  }
   const polls = data.polls.filter((poll) => sumSeats(poll.seats) === 120);
   const chartPolls = polls.filter((poll) => poll.showOnChart);
   const ranked = [...data.parties].sort((a, b) => {
@@ -114,7 +88,7 @@ export function IlExitPolls({ lang }: { lang: IlLang }) {
     lang === "he"
       ? {
           title: "מדגמי טלוויזיה (לא רשמיים)",
-          chart: "העמודות מציגות את המדגם המלא האחרון של כל ערוץ. הצבע הוא של הערוץ.",
+          chart: "העמודות הן עיצוב של האתר הזה; המספרים הם עובדות שיוחסו לערוץ עם קישור למקור. אין כאן גרפיקה או טקסט של הערוץ.",
           majority: "הקו המקווקו: 61 מנדטים לרוב.",
           party: "רשימה",
           seats: "מנדטים",
@@ -124,7 +98,7 @@ export function IlExitPolls({ lang }: { lang: IlLang }) {
         }
       : {
           title: "Unofficial TV seat samples",
-          chart: "The bars use the latest complete sample from each channel. The colour marks the channel.",
+          chart: "The bars are this site’s own layout. Seat numbers are attributed facts with a source link (for example, “Channel 12 exit poll”). Broadcaster graphics and article text are not reproduced.",
           majority: "Dashed line: 61 seats for a majority.",
           party: "List",
           seats: "Seats",
@@ -148,7 +122,7 @@ export function IlExitPolls({ lang }: { lang: IlLang }) {
           <li key={poll.id} className="inline-flex items-center gap-2">
             <span className="inline-block h-3 w-3 rounded-sm" style={{ background: COLOR[poll.broadcasterId] }} aria-hidden="true" />
             <span>
-              {poll.broadcaster[lang]}, {poll.timeLabel[lang]}
+              {exitPollLabel(poll, lang)}, {poll.timeLabel[lang]}
             </span>
           </li>
         ))}
@@ -169,7 +143,7 @@ export function IlExitPolls({ lang }: { lang: IlLang }) {
               <th className="p-2 text-start font-semibold">{copy.party}</th>
               {polls.map((poll) => (
                 <th key={poll.id} className="p-2 text-end font-semibold">
-                  {poll.broadcaster[lang]}
+                  {exitPollLabel(poll, lang)}
                   <span className="block font-normal">{poll.timeLabel[lang]}</span>
                 </th>
               ))}
@@ -193,7 +167,7 @@ export function IlExitPolls({ lang }: { lang: IlLang }) {
         {polls.map((poll) => (
           <li key={poll.id}>
             <a className="font-semibold text-navy underline" href={poll.sources[0]?.url} rel="noopener noreferrer">
-              {copy.source}: {poll.broadcaster[lang]}, {poll.timeLabel[lang]}
+              {copy.source}: {exitPollLabel(poll, lang)}, {poll.timeLabel[lang]}
             </a>
             {poll.pollster && poll.pollsterSource ? (
               <>
