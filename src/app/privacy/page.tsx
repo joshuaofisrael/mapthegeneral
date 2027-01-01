@@ -27,7 +27,7 @@ export default function PrivacyPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Privacy", path: "/privacy" }])} />
       <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Privacy" }]} />
       <PageHeader
-        eyebrow="Last updated 21 November 2026"
+        eyebrow="Last updated 1 January 2027"
         title="Privacy Policy"
         lede={`How ${SITE.legalName} handles information on ${SITE.name}.`}
       />
@@ -36,7 +36,9 @@ export default function PrivacyPage() {
           This policy explains what information is involved when you visit {SITE.name} ({SITE.url}).
           The site is operated by {SITE.legalName}, a {SITE.entityType}. Business address:{" "}
           {SITE.location}. {SITE.name} is a static informational website. It has no user accounts, no
-          comments, and no payments. It offers an optional email sign-up for election results, described under Election results email updates. Its contact form is processed by FormSubmit.
+          comments, and no on-site payments or card payment processors. Sponsorship and
+          other paid placements are handled only as email quote requests; any invoice and payment are
+          arranged manually off-site. It offers an optional email sign-up for election results, described under Election results email updates. Its contact form and advertise quote form are processed by FormSubmit.
           It may show advertisements through Ezoic. Ezoic and its partners, including Google, may use
           cookies for those ads, as described under Advertising. Visit counts use cookieless Cloudflare Web
           Analytics. Google Analytics 4 loads only after you accept analytics cookies, as described
@@ -100,17 +102,19 @@ export default function PrivacyPage() {
           through Google, which processes it under its own terms. The site does not publish a personal
           email address.
         </p>
-        <h2 id="contact-form">Contact form (FormSubmit)</h2>
+        <h2 id="contact-form">Contact and quote forms (FormSubmit)</h2>
         <p>
-          The form on the <Link href="/contact/">contact page</Link> is processed by{" "}
+          The forms on the <Link href="/contact/">contact page</Link> and the{" "}
+          <Link href="/advertise/">advertise quote page</Link> are processed by{" "}
           <a href={FORMSUBMIT_URL} rel="noopener noreferrer">FormSubmit</a> (formsubmit.co), a
-          third-party form service. When you submit it, your name, email address, message, and the
-          page you were reporting (if any) are sent to FormSubmit, which delivers them to{" "}
-          {SITE.legalName} so the message can be read and answered. FormSubmit may show a spam check (captcha) and
+          third-party form service. When you submit a form, your name, email address, message or quote
+          details, and the page you were reporting (if any) are sent to FormSubmit, which delivers them to{" "}
+          {SITE.legalName} so the message can be read and answered. A quote request is not a purchase;
+          FormSubmit is not a payment processor. FormSubmit may show a spam check (captcha) and
           processes submissions under its own{" "}
           <a href={FORMSUBMIT_PRIVACY} rel="noopener noreferrer">privacy policy</a>. We use what you
-          send only to reply or keep an ordinary business record, and we never add you to a mailing
-          list. The form is how you reach us. The site does not publish a personal email address.
+          send only to reply, quote, or keep an ordinary business record, and we never add you to a mailing
+          list. The forms are how you reach us. The site does not publish a personal email address.
         </p>
         <h2>Retention</h2>
         <p>

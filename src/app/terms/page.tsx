@@ -18,7 +18,7 @@ export default function TermsPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Terms", path: "/terms" }])} />
       <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Terms" }]} />
       <PageHeader
-        eyebrow="Last updated 23 October 2026"
+        eyebrow="Last updated 1 January 2027"
         title="Terms of Use"
         lede={`By using ${SITE.name}, you agree to these terms. If you do not agree, do not use the site.`}
       />
@@ -50,6 +50,14 @@ export default function TermsPage() {
           {SITE.name} does not solicit campaign contributions. We do not accept money or advertising
           from candidates, campaigns, parties, or political committees. See the{" "}
           <Link href="/advertising/">advertising disclosure</Link>.
+        </p>
+        <h2>Sponsorship quotes and invoices</h2>
+        <p>
+          Optional non-political sponsorship placements may be requested through the{" "}
+          <Link href="/advertise/">advertise quote form</Link>. Submitting that form is a quote
+          request, not a purchase. No payment is taken on this site and no card payment processor runs
+          on these pages. If a placement is approved, {SITE.legalName} replies by email with a quoted
+          price and may send a manual invoice; payment is arranged off-site.
         </p>
         <h2>Accuracy and timeliness</h2>
         <p>
